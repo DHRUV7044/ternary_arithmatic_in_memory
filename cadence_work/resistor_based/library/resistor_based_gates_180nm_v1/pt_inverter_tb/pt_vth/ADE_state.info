@@ -1,0 +1,3 @@
+projectDir = '"~/simulation"
+designInfo = '("resistor_based_gates_180nm_v1" "pt_inverter_tb" "config" "spectre")
+descriptionText = "None"
