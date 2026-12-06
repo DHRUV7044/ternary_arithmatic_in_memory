@@ -1,0 +1,138 @@
+*Info*    Exporting services from client ... 
+
+*Info*    Client has finished starting ... 
+
+
+
+*Info*    Configuring the session ...
+
+	Library      = basic_gates_180nm_v1
+	Cell         = sti_inverter_tb
+	View         = config
+	Simulator    = spectre
+	State Path   = $AXL_SETUPDB_DIR/test_states
+	State Name   = ExplorerRun.0
+	Results DB   = /home/dhruv/ternary_arithmatic_in_memory/cadence_work/resistor_based/library/basic_gates_180nm_v1/sti_inverter_tb/maestro/results/maestro/ExplorerRun.0.rdb
+	Results Dir  = /home/dhruv/simulation/basic_gates_180nm_v1/sti_inverter_tb/maestro/results/maestro/ExplorerRun.0/1/basic_gates_180nm_v1:sti_inverter_tb:1
+	Results Loc  = /home/dhruv/simulation/basic_gates_180nm_v1/sti_inverter_tb/maestro/results/maestro
+	Project Dir  = /home/dhruv/simulation
+	Setup DB loc = /home/dhruv/ternary_arithmatic_in_memory/cadence_work/resistor_based/library/basic_gates_180nm_v1/sti_inverter_tb/maestro
+	File Encoding = 0
+
+
+*Info*    The simulation mode in Spectre has been changed from
+          'interactive' to 'batch' mode because ICLP.
+
+
+*Info*    The auto suspension is disabled.
+
+
+
+
+
+
+*Info*    Run start for Point ID (0 1) on testbench [
+          basic_gates_180nm_v1:sti_inverter_tb:1 ].
+
+Resetting statistical vars
+
+*Info*    Setting parameter values ...
+
+Setting temp(T) = 27
+
+*Info*    Netlist Directory =
+          /home/dhruv/simulation/basic_gates_180nm_v1/sti_inverter_tb/maestro/results/maestro/ExplorerRun.0/1/basic_gates_180nm_v1:sti_inverter_tb:1/netlist
+
+
+*Info*    Data Directory    =
+          /home/dhruv/simulation/basic_gates_180nm_v1/sti_inverter_tb/maestro/results/maestro/ExplorerRun.0/1/basic_gates_180nm_v1:sti_inverter_tb:1
+
+
+*Info*    Creating Netlist for Point ID (0 1)
+
+generate netlist...
+Initializing the control file using cp:
+    cp /home/dhruv/cadence/cadence_self_installed/IC618/tools.lnx86/dfII/etc/si/control.spectre /home/dhruv/simulation/basic_gates_180nm_v1/sti_inverter_tb/maestro/results/maestro/ExplorerRun.0/1/basic_gates_180nm_v1:sti_inverter_tb:1/netlist/control
+Copying Spectre source file 'spectre.inp'
+Copying Spectre command file 'spectre.sim'
+Begin Incremental Netlisting Nov 13 15:01:48 2026
+WARNING (ADE-6001): The number of terminals specified in CDF termOrder are more
+           than the actual number of terminals in the cellview cell-view "basic_gates_180nm_v1" "sti_inverter" "schematic"
+WARNING (ADE-6004): Mismatch was found between the terminals in the cellView and those on the
+           termOrder property on the CDF. Because of the mismatch, the CDF termOrder will
+           be ignored. The terminals in the cellView will be netlisted in the alphabetical
+           order of their names. Eliminate the mismatch if you want the CDF termOrder
+           property to be used for netlisting.
+           To edit CDF of a cell, 
+           i) Open CIW->Tools->CDF->Edit.
+           ii) Select Library Name & Cell Name.
+           iii) Click on the Edit button in the simulation information section of the
+                Edit CDF window.
+End netlisting Nov 13 15:01:48 2026
+
+Netlisting Statistics:
+	Number of components:    8
+
+	Elapsed time:          0.0s
+Errors: 0	Warnings: 2
+      ...successful.
+compose simulator input file...
+      ...successful.
+
+*Info*    Running simulation on testbench [
+          basic_gates_180nm_v1:sti_inverter_tb:1 ] for Point ID (0 1).
+
+Delete psf data in /home/dhruv/simulation/basic_gates_180nm_v1/sti_inverter_tb/maestro/results/maestro/ExplorerRun.0/1/basic_gates_180nm_v1:sti_inverter_tb:1/psf.
+compose simulator input file...
+      ...successful.
+start simulator if needed...
+      ...successful.
+simulate...
+To view the simulator output, right-click on the test name, result 
+name, or any value in the "Results" tab of the Outputs section and 
+choose "Output Log" menu option.
+INFO (ADE-3067): Errors encountered during simulation. For more information, right-click
+        on a test name in the 'Results' tab of the Outputs pane and choose 'Output Log'
+        to view the simulation run log.
+
+*Error*   Error ID  = 5011
+*Error*   Error Msg = Simulator failed to complete the simulation.
+
+          Error found by spectre during initial setup.
+Error found by
+          spectre during initial setup.
+ERROR (CMI-2440):
+          "/home/dhruv/cadence/pdk/gpdk180/models/spectre/nmos1.scs"
+          297: I0.NM0:  The length, width, or area of the instance
+          does not fit the
+ given lmax-lmin, wmax-wmin, or
+          areamax-areamin range for any model in the
+          `I0.NM0.nmos1_int' group. The channel width is 2.000000e-06
+          and length is 1
+.800000e-07. Specify channel width and
+          length that do not exceed the referenced maximal area
+          Lmax=2.000100e-05, Lmin=1.800000e-07,
+          Wmax=1.000010e-04,a
+nd Wmin=4.000000e-07. You can choose
+          the nearest model by setting the value of `soft_bin' option
+          to `allmodels'.
+ERROR (CMI-2440):
+          "/home/dhruv/cadence/pdk/gpdk180/models/spectre/pmos1.scs"
+          290: I0.PM0:  The length, width, or area of the instance
+          does not fit the
+ given lmax-lmin, wmax-wmin, or
+          areamax-areamin range for any model in the
+          `I0.PM0.pmos1_int' group. The channel width is 2.000000e-06
+          and length is 1
+.800000e-07. Specify channel width and
+          length that do not exceed the referenced maximal area
+          Lmax=4.000100e-05, Lmin=1.700000e-07,
+          Wmax=1.000010e-04,a
+nd Wmin=4.000000e-07. You can choose
+          the nearest model by setting the value of `soft_bin' option
+          to `allmodels'.
+
+
+
+
+

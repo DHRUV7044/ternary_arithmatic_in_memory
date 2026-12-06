@@ -1,0 +1,100 @@
+\# Program start time:     UTC 2026.11.13 09:30:11.393
+\# Local time: IST (UTC+05:30) 2026.11.13 15:00:11.393
+\o Program:		@(#)$CDS: virtuoso version 6.1.8-64b 10/01/2018 20:02 (ip-172-18-22-57) $
+\o Hierarchy:		/home/dhruv/cadence/cadence_self_installed/IC618/tools.lnx86/dfII/
+\o Sub version:		sub-version  IC6.1.8-64b.83  (64-bit addresses)
+\# Command line:	/home/dhruv/cadence/cadence_self_installed/IC618/tools.lnx86/dfII/bin/64bit/virtuoso -noautostart -mpssession virtuoso529051 -mpshost dhruv-ubuntu -davinciService DaVinciService_529051_1794562206 -log /home/dhruv/ternary_arithmatic_in_memory/cadence_work/logs_dhruv/logs0/Job0.log -licenseLockFileName /home/dhruv/ternary_arithmatic_in_memory/cadence_work/.tmp_dhruv/.dhruv-ubuntu_529051 -interactiveA -interactiveE -interactiveRTT -nograph -nostdin -axlChildIdFlag 0
+\# Host name (type):	dhruv-ubuntu (x86_64)
+\# Operating system:	Linux 7.0.0-43-generic #43-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:25:25 UTC 2026
+\# Linux /etc/issue:	Ubuntu 26.04.1 LTS \n \l
+\# X display name (WxH):	dhruv-ubuntu:80 (1024x868)
+\# Available geometry:			TL(0:0) BR(1023:867)
+\# X server:			RealVNC Ltd (VNC nograph server, PID 530783)
+\# Depth of Visual (Root):	16 (16)
+\# Number of Planes Used:	16
+\# X version:		11.0 (vendor release 3370)
+\# X resource pool:	base 0x800000, mask 0x3fffff (4194303), shift 0
+\# 			current id 0x0, current max 0x3ffffa (4194298)
+\# Max data seg size:	     unlimited
+\# Max process size:	     unlimited
+\# Initial sbrk value:	      1,211 MB
+\# Available memory:	     31,651 MB
+\# System memory:	     39,257 MB
+\# Maximum memory size:	     38,146 MB
+\# Max mem available:	     31,750 MB
+\# Initial memory used:	         99 MB
+\#        process size:	      1,185 MB
+\# Thread usage limits (effective/default):	maxthreads 123888/123888 maxload 16.00/16.00
+\# Qt version:		5.9.1
+\# Window Manager:	other
+\# User Name:		dhruv
+\o Working Directory:	dhruv-ubuntu:/home/dhruv/ternary_arithmatic_in_memory/cadence_work
+\# Process Id:		530801
+\o 
+\o COPYRIGHT (C) 1992-2018  CADENCE DESIGN SYSTEMS INC.  ALL RIGHTS RESERVED.
+\o           (C) 1992-2018  UNIX SYSTEMS Laboratories INC.,
+\o                          Reproduced with permission.
+\o 
+\o This Cadence Design Systems program and online documentation are
+\o proprietary/confidential information and may be disclosed/used only
+\o as authorized in a license agreement controlling such use and disclosure.
+\o 
+\o           RESTRICTED RIGHTS NOTICE (SHORT FORM)
+\o Use/reproduction/disclosure is subject to restriction
+\o set forth at FAR 1252.227-19 or its equivalent.
+\o Loading geView.cxt 
+\o Loading menuBuilder.cxt 
+\o Loading schView.cxt 
+\o Loading selectSv.cxt 
+\o Loading wireEdit.cxt 
+\o Loading pte2.cxt 
+\o Loading xlUI.cxt 
+\o Loading auCore.cxt 
+\o Loading vhdl.cxt 
+\o Loading seismic.cxt 
+\o Loading ci.cxt 
+\o Loading layers.cxt 
+\o Loading ams.cxt 
+\o Loading oasis.cxt 
+\o Loading analog.cxt 
+\o Loading asimenv.cxt 
+\o Loading dal.cxt 
+\o Loading awv.cxt 
+\o Loading socket.cxt 
+\o Loading par.cxt 
+\o Loading alvs.cxt 
+\o Loading caa.cxt 
+\o Loading amps.cxt 
+\o Loading adexlCore.cxt 
+\o Loading adexl.cxt 
+\# Memory report: using         209 MB, process size 1,380 MB at UTC 2026.11.13 09:30:12.106
+\o *Info*    Exporting services from client ... 
+\o 
+\o Loading cli.cxt 
+\o Loading cle.cxt 
+\o INFO (ELI-00302) Start to connect to parent process (session=virtuoso529051, host=dhruv-ubuntu). ICRP is turned on. Total timeout is 180 seconds. Connection timeout is 90 seconds.
+\o INFO (ELI-00303) Step 1: Connecting to parent. Spent time is 0 seconds.
+\o INFO (ELI-00304) The registration of the child 530801 within 90 seconds is being processed...
+\o INFO (ELI-00305) The result of registration is true. Spend time is 0 seconds.
+\o INFO (ELI-00308) The end of connection. Result is true. Total spent time is 0 seconds.
+\o Initializing site-wide Cadence environment...
+\o Loading Assura verification environment from /home/dhruv/cadence/cadence_self_installed/ASSURA41...
+\o Assura initialized successfully.
+\o *Info*    Client has finished starting ... 
+\o 
+\p > 
+\o Loading pe.cxt 
+\w *WARNING* could not load font "-*-courier-medium-r-*-*-12-*", using font "fixed"
+\a _treeSetOpcGUI(t)
+\r t
+\# Available memory:         31,479 MB at UTC 2026.11.13 09:30:21.607
+\# Memory report: Maximum memory size now 31,719 MB at UTC 2026.11.13 09:30:21.608
+\# Thread usage report: 17 active threads, active load 1.00 at UTC 2026.11.13 09:30:21.608
+\o Loading simui.cxt 
+\o 
+\o *Info*    Received signal SIGTERM.
+\o 
+\o 
+\e *Error* eval: undefined function - sevEnvironment
+\# Memory report: on exit            242 MB, process size 1,418 MB at UTC 2026.11.13 09:32:46.218
+\# Memory report: peak usage         242 MB, process size 1,418 MB

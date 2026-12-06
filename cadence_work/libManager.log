@@ -1,0 +1,267 @@
+\o Program:		@(#)$CDS: libManager version 6.1.8 - CAT37 09/24/2018 21:00 (ip-172-18-22-224) $
+\o Sub version:		sub-version  p015 
+\o Arguments:		-mpssession virtuoso231815 -mpshost dhruv-ubuntu 
+\o Working Directory:	dhruv-ubuntu:/home/dhruv/ternary_arithmatic_in_memory/cadence_work
+\o 64-bit offsets
+\o Qt version: 		5.9.1
+\o Log file is "/home/dhruv/ternary_arithmatic_in_memory/cadence_work/libManager.log".
+\o Opening libManager window.
+\a nrSetWindowVisibility(cdsLibManager "hide")
+\a nrSetWindowVisibility(cdsLibManager "show")
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrResizeWindow(cdsLibManager list(167 132 602 491))
+\o changeWorkingDir("/home/dhruv/ternary_arithmatic_in_memory/cadence_work") unnecessary.
+\o ddSetForcedLib("") unnecessary.
+\o MPS service: map window
+\o Library Manager customization server connected.
+\a cdsLibManager->libListBox->value = "lab2_inveter_layout_rc"
+\a cdsLibManager->libLineEdit->value = "lab2_inveter_layout_rc"
+\a cdsLibManager->libListBox->value = "lab1_inverter_sim"
+\a cdsLibManager->libLineEdit->value = "lab1_inverter_sim"
+\a cdsLibManager->cellListBox->value = "lab1_inverter_sim"
+\a cdsLibManager->cellLineEdit->value = "lab1_inverter_sim"
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a cdsLibManager->libListBox->value = "inverter_layout_rc"
+\a cdsLibManager->libLineEdit->value = "inverter_layout_rc"
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->cellListBox->value = "inverter"
+\a cdsLibManager->cellLineEdit->value = "inverter"
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a cdsLibManager->libListBox->value = "lab1_inverter_sim"
+\a cdsLibManager->libLineEdit->value = "lab1_inverter_sim"
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->cellListBox->value = "lab1_inverter_sim"
+\a cdsLibManager->cellLineEdit->value = "lab1_inverter_sim"
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a cdsLibManager->libListBox->value = "lab2_inveter_layout_rc"
+\a cdsLibManager->libLineEdit->value = "lab2_inveter_layout_rc"
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->libListBox->value = "lab2_v2_static_inv"
+\a cdsLibManager->libLineEdit->value = "lab2_v2_static_inv"
+\a cdsLibManager->libListBox->value = "lab3_domino"
+\a cdsLibManager->libLineEdit->value = "lab3_domino"
+\a cdsLibManager->libListBox->value = "lab3_static_nand"
+\a cdsLibManager->libLineEdit->value = "lab3_static_nand"
+\a cdsLibManager->libListBox->value = "lab4_dyna_inv"
+\a cdsLibManager->libLineEdit->value = "lab4_dyna_inv"
+\a cdsLibManager->libListBox->value = "lab4_nora"
+\a cdsLibManager->libLineEdit->value = "lab4_nora"
+\a cdsLibManager->libListBox->value = "lab4_v2_dyna_nand"
+\a cdsLibManager->libLineEdit->value = "lab4_v2_dyna_nand"
+\a cdsLibManager->libListBox->value = "lab5_D_FF"
+\a cdsLibManager->libLineEdit->value = "lab5_D_FF"
+\a cdsLibManager->libListBox->value = "lab5_elmore_delay"
+\a cdsLibManager->libLineEdit->value = "lab5_elmore_delay"
+\a cdsLibManager->libListBox->value = "lab6_progressive_size_nand"
+\a cdsLibManager->libLineEdit->value = "lab6_progressive_size_nand"
+\a cdsLibManager->libListBox->value = "lab6_same_size_nand"
+\a cdsLibManager->libLineEdit->value = "lab6_same_size_nand"
+\a cdsLibManager->libListBox->value = "lab7_cascaded_repeater"
+\a cdsLibManager->libLineEdit->value = "lab7_cascaded_repeater"
+\a cdsLibManager->libListBox->value = "lab7_min_repeater"
+\a cdsLibManager->libLineEdit->value = "lab7_min_repeater"
+\a cdsLibManager->libListBox->value = "lab7_optimal_repeater"
+\a cdsLibManager->libLineEdit->value = "lab7_optimal_repeater"
+\a cdsLibManager->libListBox->value = "lab8_logical_effort"
+\a cdsLibManager->libLineEdit->value = "lab8_logical_effort"
+\a cdsLibManager->libListBox->value = "lab8_logical_effort_copy"
+\a cdsLibManager->libLineEdit->value = "lab8_logical_effort_copy"
+\a cdsLibManager->libListBox->value = "lab8_ring_osc"
+\a cdsLibManager->libLineEdit->value = "lab8_ring_osc"
+\a cdsLibManager->cellListBox->value = "ring_osc_2.22G"
+\a cdsLibManager->cellLineEdit->value = "ring_osc_2.22G"
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a cdsLibManager->libListBox->value = "lab9_sram"
+\a cdsLibManager->libLineEdit->value = "lab9_sram"
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->libListBox->value = "lab10_decoder_dyna"
+\a cdsLibManager->libLineEdit->value = "lab10_decoder_dyna"
+\a cdsLibManager->libListBox->value = "lab10_decoder_static"
+\a cdsLibManager->libLineEdit->value = "lab10_decoder_static"
+\a cdsLibManager->libListBox->value = "lab10_decoder_dyna"
+\a cdsLibManager->libLineEdit->value = "lab10_decoder_dyna"
+\a cdsLibManager->cellListBox->value = "static_inv"
+\a cdsLibManager->cellLineEdit->value = "static_inv"
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a cdsLibManager->viewListBox->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = "symbol"
+\a lmgrLogShowPopup("mainListPopup2" 64 61 2 "symbol")
+\a cdsLibManager->copySimpleButton->value = t
+\a copyViewForm->SkipLibrariesEdit->value = "*"
+\a copyViewForm->SkipLibrariesEdit->value = "*"
+\a copyViewForm->CopyFromLibrary->value = "US_8ths"
+\a copyViewForm->CopyToLibrary->value = "US_8ths"
+\a copyViewForm->CopyFromLibrary->value = "lab10_decoder_dyna"
+\a copyViewForm->CopyFromCell->value = "static_inv"
+\a copyViewForm->CopyFromView->value = "symbol"
+\a copyViewForm->CopyToLibrary->value = "lab10_decoder_dyna"
+\a copyViewForm->CopyToCell->value = "static_inv"
+\a copyViewForm->CopyToView->value = "symbol"
+\a copyViewForm->ViewsToCopy->value = "symbol"
+\a copyViewForm->SkipLibrariesEdit->value = ""
+\a copyViewForm->SkipLibrariesEdit->value = "US_8ths analogLib asap7_TechLib asap7ssc7p5t basic basic_gates basic_gates_180nm_v1 cdsDefTechLib functional gpdk045 gpdk180 inverter_layout_rc lab1_inverter_sim lab2_inveter_layout_rc lab2_v2_static_inv lab3_domino lab3_static_nand lab4_dyna_inv lab4_nora lab4_v2_dyna_nand lab5_D_FF lab5_elmore_delay lab6_progressive_size_nand lab6_same_size_nand lab7_cascaded_repeater lab7_min_repeater lab7_optimal_repeater lab8_logical_effort lab8_logical_effort_copy lab8_ring_osc lab9_sram lab10_decoder_static lab11_adders sample substrateLib test_1 ts018_scl_prim"
+\a nrSetWindowVisibility(copyViewForm "show")
+\a nrSetWindowVisibility(copyViewForm "show")
+\a nrSetCurrentWindow(copyViewForm)
+\a nrResizeWindow(copyViewForm list(207 32 502 671))
+\a copyViewForm->CopyToLibrary->value = "basic_gates_180nm_v1"
+\a copyViewForm->CopyToCell->value = "sti_inverter"
+\a nrDialogAccept(copyViewForm)
+\a copyViewForm->OK->value = t
+\o Beginning simple copy to library "basic_gates_180nm_v1".
+\o Processing files to be copied...
+\a nrSetWindowVisibility(workingDialogForm "show")
+\o ERROR (CLM-173): One or more of the following problems have occurred:\n      1. The source file does not exist.\n      2. A destination file will be overwritten.\n      3. A destination file is checked out.\n      4. A destination file is opened for edit.\n      5. A destination file conflicts with another.\n      6. A source library file is not valid in a different library.\n      7. A source OpenAccess cellview master file has zero size.
+\a nrSetWindowVisibility(copyProblemsDialog "show")
+\a nrSetWindowVisibility(workingDialogForm "show")
+\a nrSetWindowVisibility(copyProblemsDialog "show")
+\a nrSetCurrentWindow(copyProblemsDialog)
+\a nrResizeWindow(workingDialogForm list(322 234 273 133))
+\a nrResizeWindow(copyProblemsDialog list(67 147 825 441))
+\a copyProblemsDialog->overwriteAll->value = t
+\a copyProblemsDialog->overwriteAll->value = t
+\a copyProblemsDialog->OK->value = t
+\a nrSetCurrentWindow(copyViewForm)
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(workingDialogForm)
+\a nrResizeWindow(copyProblemsDialog list(67 110 825 441))
+\a nrResizeWindow(workingDialogForm list(322 308 273 133))
+\a nrResizeWindow(copyViewForm list(207 -5 502 671))
+\a copyViewForm->SkipLibrariesEdit->value = "*"
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrResizeWindow(workingDialogForm list(322 271 273 133))
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->libListBox->value = "lab10_decoder_dyna"
+\a cdsLibManager->libLineEdit->value = "lab10_decoder_dyna"
+\a cdsLibManager->cellListBox->value = "static_inv"
+\a cdsLibManager->cellLineEdit->value = "static_inv"
+\a cdsLibManager->viewListBox->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = "symbol"
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->libListBox->value = "lab10_decoder_dyna"
+\a cdsLibManager->libLineEdit->value = "lab10_decoder_dyna"
+\a cdsLibManager->cellListBox->value = "static_inv"
+\a cdsLibManager->cellLineEdit->value = "static_inv"
+\a cdsLibManager->viewListBox->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = "symbol"
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->libListBox->value = "lab10_decoder_dyna"
+\a cdsLibManager->libLineEdit->value = "lab10_decoder_dyna"
+\a cdsLibManager->cellListBox->value = "static_inv"
+\a cdsLibManager->cellLineEdit->value = "static_inv"
+\a cdsLibManager->viewListBox->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = "symbol"
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->libListBox->value = "lab10_decoder_dyna"
+\a cdsLibManager->libLineEdit->value = "lab10_decoder_dyna"
+\a cdsLibManager->cellListBox->value = "static_inv"
+\a cdsLibManager->cellLineEdit->value = "static_inv"
+\a cdsLibManager->viewListBox->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = "symbol"
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->libListBox->value = "lab10_decoder_dyna"
+\a cdsLibManager->libLineEdit->value = "lab10_decoder_dyna"
+\a cdsLibManager->cellListBox->value = "static_inv"
+\a cdsLibManager->cellLineEdit->value = "static_inv"
+\a cdsLibManager->viewListBox->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = "symbol"
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->libListBox->value = "lab10_decoder_dyna"
+\a cdsLibManager->libLineEdit->value = "lab10_decoder_dyna"
+\a cdsLibManager->cellListBox->value = "static_inv"
+\a cdsLibManager->cellLineEdit->value = "static_inv"
+\a cdsLibManager->viewListBox->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = "symbol"
+\a nrSetWindowVisibility(cdsLibManager "hide")
+\a _lmgrCloseIconify("cdsLibManager" 1)
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->libListBox->value = "lab10_decoder_dyna"
+\a cdsLibManager->libLineEdit->value = "lab10_decoder_dyna"
+\a cdsLibManager->cellListBox->value = "static_inv"
+\a cdsLibManager->cellLineEdit->value = "static_inv"
+\a cdsLibManager->viewListBox->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = "symbol"
+\o DB was auto refreshed.
+\o MPS service: shutdown
+\o libManager is exiting.
+\a exit(0)
