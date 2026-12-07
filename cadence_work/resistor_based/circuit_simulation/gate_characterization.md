@@ -7,15 +7,16 @@
 
 | Gate | Type | Wn / Wp | R | Max `t_PLH` (ns) | Max `t_PHL` (ns) | Avg `t_pd` (ns) | Schematic | Waveform |
 |---|---|---|---|---|---|---|---|---|
-| `st_inverter` | Inverter | `400n` / `800n` | `1M / 1M` | 1.569 | 2.862 | 1.216 | [schematics/st_inverter.png](schematics/st_inverter.png) | [waveforms/st_inverter.png](waveforms/st_inverter.png) |
-| `pt_inverter` | Inverter | `—` / `800n` | `383K` | 0.320 | 0.426 | 0.373 | [schematics/pt_inverter.png](schematics/pt_inverter.png) | [waveforms/pt_inverter.png](waveforms/pt_inverter.png) |
-| `nt_inverter` | Inverter | `400n` / `—` | `89.46K` | -0.050 | 0.179 | 0.064 | [schematics/nt_inverter.png](schematics/nt_inverter.png) | [waveforms/nt_inverter.png](waveforms/nt_inverter.png) |
+| `st_inverter` | Inverter | `400n` / `800n` | `1M / 1M` | 1.582 | 2.877 | 1.223 | [schematics/st_inverter.png](schematics/st_inverter.png) | [waveforms/st_inverter.png](waveforms/st_inverter.png) |
+| `pt_inverter` | Inverter | `—` / `800n` | `383K` | 0.320 | 0.425 | 0.372 | [schematics/pt_inverter.png](schematics/pt_inverter.png) | [waveforms/pt_inverter.png](waveforms/pt_inverter.png) |
+| `nt_inverter` | Inverter | `400n` / `—` | `89.46K` | -0.051 | 0.177 | 0.063 | [schematics/nt_inverter.png](schematics/nt_inverter.png) | [waveforms/nt_inverter.png](waveforms/nt_inverter.png) |
 | `st_nand2` | NAND2 | `800n` / `800n` | `1M / 1M` | 8.973 | 5.632 | 3.777 | [schematics/st_nand2.png](schematics/st_nand2.png) | [waveforms/st_nand2.png](waveforms/st_nand2.png) |
 | `pt_nand2` | NAND2 | `—` / `800n` | `383K` | 0.000 | 0.934 | 0.934 | [schematics/pt_nand2.png](schematics/pt_nand2.png) | [waveforms/pt_nand2.png](waveforms/pt_nand2.png) |
 | `nt_nand2` | NAND2 | `800n` / `—` | `89.46K` | 0.547 | 0.277 | 0.360 | [schematics/nt_nand2.png](schematics/nt_nand2.png) | [waveforms/nt_nand2.png](waveforms/nt_nand2.png) |
 | `st_nor2` | NOR2 | `400n` / `1.6u` | `1M / 1M` | -0.016 | 5.230 | 2.651 | [schematics/st_nor2.png](schematics/st_nor2.png) | [waveforms/st_nor2.png](waveforms/st_nor2.png) |
 | `pt_nor2` | NOR2 | `—` / `1.6u` | `383K` | -0.015 | 0.897 | 0.592 | [schematics/pt_nor2.png](schematics/pt_nor2.png) | [waveforms/pt_nor2.png](waveforms/pt_nor2.png) |
 | `nt_nor2` | NOR2 | `400n` / `—` | `89.46K` | 0.000 | 0.218 | 0.218 | [schematics/nt_nor2.png](schematics/nt_nor2.png) | [waveforms/nt_nor2.png](waveforms/nt_nor2.png) |
+| `st_xor2` | XOR2 | `400n/800n` / `800n` | `1M / 1M` | 17.976 | 22.992 | 11.046 | [schematics/st_xor2.png](schematics/st_xor2.png) | [waveforms/st_xor2.png](waveforms/st_xor2.png) |
 
 ## 2. Noise Margins (from DC VTC Unity-Gain Points `|dVout/dVin| = 1`)
 
