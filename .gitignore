@@ -20,6 +20,7 @@ CDS.log.*
 panic.log*
 logs_*/
 **/.cadence/dfII/history/
+**/.cadence/dfII/viva/
 **/maestro/results/
 **/maestro/logs/
 **/psf/
