@@ -1,0 +1,36 @@
+# AI / Agent / Workflow files
+PRD.md
+progress.txt
+.planning/
+.clinerules
+.coderabbit.yaml
+.roomodes
+.agent/
+.gemini/
+skills/
+*.skill
+
+# Cadence Virtuoso locks, logs, history, and simulation outputs
+*.cdslck
+*.cdslck.*
+libManager.log
+libManager.log.*
+CDS.log
+CDS.log.*
+panic.log*
+logs_*/
+**/.cadence/dfII/history/
+**/maestro/results/
+**/maestro/logs/
+**/psf/
+**/netlist/
+**/*%
+**/*~
+
+# Python / OS / Editor
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+*.swp
+*.swo

@@ -1,0 +1,4 @@
+gate,margin_type,VIL_V,VIH_V,VOL_V,VOH_V,NM_L_V,NM_H_V,NM_min_V,notes
+st_inverter,ternary_2step,0.252 / 1.260,0.432 / 1.440,0.081 / 0.940,0.877 / 1.747,0.171,0.307,0.171,"Mid-state margins: NM_ML=0.320V, NM_MH=0.445V"
+pt_inverter,binary_threshold,1.152,1.404,0.070,1.679,1.082,0.275,0.275,Single-threshold ternary inverter (PTI/NTI)
+nt_inverter,binary_threshold,0.360,0.684,0.153,1.747,0.207,1.063,0.207,Single-threshold ternary inverter (PTI/NTI)
