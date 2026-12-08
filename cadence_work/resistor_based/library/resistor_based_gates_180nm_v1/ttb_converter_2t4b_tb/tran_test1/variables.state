@@ -1,0 +1,7 @@
+savedComponent = (let (tmp1)
+  tmp1 = (ncons nil)
+  tmp1->name = "r"
+  tmp1->expression = "1M"
+  tmp1->index = 1
+  list(tmp1)
+)

@@ -1,0 +1,236 @@
+
+Spectre (R) Circuit Simulator
+Version 21.1.0.058 64bit -- 18 Aug 2021
+Copyright (C) 1989-2021 Cadence Design Systems, Inc. All rights reserved worldwide. Cadence and Spectre are registered trademarks of Cadence Design Systems, Inc. All others are the property of their respective holders.
+
+Includes RSA BSAFE(R) Cryptographic or Security Protocol Software from RSA Security, Inc.
+
+User: dhruv   Host: dhruv-ubuntu   HostID: 7F0101   PID: 3436247
+Memory  available: 14.3219 GB  physical: 32.5744 GB
+Linux   : Ubuntu 26.04.1 LTS
+CPU Type: Intel(R) Core(TM) Ultra 9 285H
+        Socket: Processors [Frequency]
+        0:       0 [1794.1],  1 [1382.9],  2 [1800.3],  3 [1628.6],  4 [4999.9]
+                 5 [1500.0],  6 [1189.3],  7 [1154.6],  8 [1124.9],  9 [1162.1]
+                10 [2485.1], 11 [2473.2], 12 [2463.3], 13 [2559.0], 14 [1099.9]
+                15 [1100.6]
+        
+System load averages (1min, 5min, 15min) : 13.8 %, 10.4 %, 10.1 %
+
+
+Simulating `/tmp/meas_nt_and2/input.scs' on dhruv-ubuntu at 8:13:57 PM, Tue Dec 8, 2026 (process id: 3436247).
+Current working directory: /home/dhruv/ternary_arithmatic_in_memory
+Command line:
+     \
+        /home/dhruv/cadence/cadence_self_installed/SPECTRE211/tools.lnx86/bin/spectre  \
+        -64 -raw /tmp/meas_nt_and2/psf /tmp/meas_nt_and2/input.scs
+
+Licensing Information:
+[20:13:57.219537] Configured Lic search path (20.02-p002): /home/dhruv/cadence/cadence_self_installed/license/license.dat
+
+Licensing Information:
+[20:13:58.008969] Periodic Lic check successful
+
+Loading /home/dhruv/cadence/cadence_self_installed/SPECTRE211/tools.lnx86/cmi/lib/64bit/5.0/libinfineon_sh.so ...
+Loading /home/dhruv/cadence/cadence_self_installed/SPECTRE211/tools.lnx86/cmi/lib/64bit/5.0/libphilips_o_sh.so ...
+Loading /home/dhruv/cadence/cadence_self_installed/SPECTRE211/tools.lnx86/cmi/lib/64bit/5.0/libphilips_sh.so ...
+Loading /home/dhruv/cadence/cadence_self_installed/SPECTRE211/tools.lnx86/cmi/lib/64bit/5.0/libsparam_sh.so ...
+Loading /home/dhruv/cadence/cadence_self_installed/SPECTRE211/tools.lnx86/cmi/lib/64bit/5.0/libstmodels_sh.so ...
+Reading file:  /tmp/meas_nt_and2/input.scs
+Reading file:  /home/dhruv/cadence/cadence_self_installed/SPECTRE211/tools.lnx86/spectre/etc/configs/spectre.cfg
+Reading file:  /home/dhruv/cadence/pdk/gpdk180/models/spectre/gpdk.scs
+Reading file:  /home/dhruv/cadence/pdk/gpdk180/models/spectre/mos25gen.scs
+Reading file:  /home/dhruv/cadence/pdk/gpdk180/models/spectre/nmos1.scs
+Reading file:  /home/dhruv/cadence/pdk/gpdk180/models/spectre/pmos1.scs
+Reading file:  /home/dhruv/cadence/pdk/gpdk180/models/spectre/resistor.scs
+Reading file:  /home/dhruv/cadence/pdk/gpdk180/models/spectre/capacitor.scs
+Reading file:  /home/dhruv/cadence/pdk/gpdk180/models/spectre/diode.scs
+Reading file:  /home/dhruv/cadence/pdk/gpdk180/models/spectre/bipolar.scs
+Reading file:  /home/dhruv/cadence/pdk/gpdk180/models/spectre/rfmos.scs
+Reading file:  /home/dhruv/cadence/pdk/gpdk180/models/spectre/xjvar_nf36.scs
+Reading file:  /home/dhruv/cadence/pdk/gpdk180/models/spectre/mcxjvar_w40.scs
+Reading file:  /home/dhruv/cadence/pdk/gpdk180/models/spectre/snacapacitor.scs
+Reading file:  /home/dhruv/cadence/pdk/gpdk180/models/spectre/cmodel.scs
+Time for NDB Parsing: CPU = 117.07 ms, elapsed = 136.623 ms.
+Time accumulated: CPU = 186.447 ms, elapsed = 136.63 ms.
+Peak resident memory used = 109 Mbytes.
+
+Time for Elaboration: CPU = 53.13 ms, elapsed = 26.1378 ms.
+Time accumulated: CPU = 239.69 ms, elapsed = 162.879 ms.
+Peak resident memory used = 117 Mbytes.
+
+
+Warning from spectre during hierarchy flattening.
+    WARNING (SPECTRE-17101): The value 'psf' specified for the 'checklimitdest' option will no longer be supported in future releases. Use 'spectre -h' to see other recommended values for the 'checklimitdest' option.
+
+
+Time for EDB Visiting: CPU = 611 us, elapsed = 612.02 us.
+Time accumulated: CPU = 240.417 ms, elapsed = 163.606 ms.
+Peak resident memory used = 118 Mbytes.
+
+
+Global user options:
+         psfversion = 1.1.0
+            vabstol = 1e-06
+            iabstol = 1e-12
+               temp = 27
+               gmin = 1e-12
+             rforce = 1
+           maxnotes = 5
+           maxwarns = 5
+             digits = 5
+               cols = 80
+             pivrel = 0.001
+           sensfile = ../psf/sens.output
+     checklimitdest = psf
+               save = allpub
+             reltol = 0.001
+               tnom = 27
+             scalem = 1
+              scale = 1
+
+Scoped user options:
+
+Circuit inventory:
+              nodes 7
+            bsim3v3 4     
+           resistor 3     
+            vsource 3     
+
+Analysis and control statement inventory:
+               info 7     
+               tran 1     
+
+Output statements:
+             .probe 0     
+           .measure 0     
+               save 1     
+
+Time for parsing: CPU = 3.414 ms, elapsed = 1.41501 ms.
+Time accumulated: CPU = 243.873 ms, elapsed = 165.063 ms.
+Peak resident memory used = 121 Mbytes.
+
+~~~~~~~~~~~~~~~~~~~~~~
+Pre-Simulation Summary
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+
+*************************************************
+Transient Analysis `tran': time = (0 s -> 200 ns)
+*************************************************
+
+Notice from spectre during IC analysis, during transient analysis `tran'.
+    GminDC = 1 pS is large enough to noticeably affect the DC solution.
+        dV(I0.U1.PM0:int_d) = 1.3788 uV
+        Use the `gmin_check' option to eliminate or expand this report.
+
+DC simulation time: CPU = 396 us, elapsed = 396.013 us.
+
+Opening the PSFXL file /tmp/meas_nt_and2/psf/tran.tran.tran ...
+Important parameter values:
+    start = 0 s
+    outputstart = 0 s
+    stop = 200 ns
+    step = 200 ps
+    maxstep = 4 ns
+    ic = all
+    useprevic = no
+    skipdc = no
+    reltol = 1e-03
+    abstol(V) = 1 uV
+    abstol(I) = 1 pA
+    temp = 27 C
+    tnom = 27 C
+    tempeffects = all
+    errpreset = moderate
+    method = trap
+    lteratio = 3.5
+    relref = sigglobal
+    cmin = 0 F
+    gmin = 1 pS
+
+
+Output and IC/nodeset summary:
+                 save   3       (current)
+                 save   7       (voltage)
+
+    tran: time = 6.2 ns       (3.1 %), step = 3.2 ns        (1.6 %)
+    tran: time = 18.2 ns      (9.1 %), step = 4 ns            (2 %)
+    tran: time = 26.2 ns     (13.1 %), step = 4 ns            (2 %)
+    tran: time = 38.2 ns     (19.1 %), step = 4 ns            (2 %)
+    tran: time = 46.2 ns     (23.1 %), step = 4 ns            (2 %)
+    tran: time = 58.2 ns     (29.1 %), step = 4 ns            (2 %)
+    tran: time = 66.2 ns     (33.1 %), step = 4 ns            (2 %)
+    tran: time = 78.2 ns     (39.1 %), step = 4 ns            (2 %)
+    tran: time = 86.2 ns     (43.1 %), step = 4 ns            (2 %)
+    tran: time = 98.2 ns     (49.1 %), step = 4 ns            (2 %)
+    tran: time = 105.6 ns    (52.8 %), step = 1.627 ns     (813 m%)
+    tran: time = 116.4 ns    (58.2 %), step = 2.217 ns     (1.11 %)
+    tran: time = 126.4 ns    (63.2 %), step = 4 ns            (2 %)
+    tran: time = 138.4 ns    (69.2 %), step = 4 ns            (2 %)
+    tran: time = 146.4 ns    (73.2 %), step = 4 ns            (2 %)
+    tran: time = 158.4 ns    (79.2 %), step = 4 ns            (2 %)
+    tran: time = 166.4 ns    (83.2 %), step = 4 ns            (2 %)
+    tran: time = 178.4 ns    (89.2 %), step = 4 ns            (2 %)
+    tran: time = 186.4 ns    (93.2 %), step = 4 ns            (2 %)
+    tran: time = 197.2 ns    (98.6 %), step = 2.816 ns     (1.41 %)
+Number of accepted tran steps =             106
+
+Maximum value achieved for any signal of each quantity: 
+V: V(I0.U2.PM0:int_d) = 1.913 V
+I: I(V0:p) = 27.14 uA
+If your circuit contains signals of the same quantity that are vastly different in size (such as high voltage circuitry combined with low voltage control circuitry), you should consider specifying global option `bin_relref=yes'.
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Post-Transient Simulation Summary
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   -   To further speed up simulation, consider
+          add ++aps on command line
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+During simulation, the CPU load for active processors is :
+         0 (18.2 %)      1 (8.3 %)       2 (36.4 %)      3 (36.4 %)
+         4 (100.0 %)     5 (9.1 %)       6 (9.1 %)       7 (66.7 %)
+         8 (30.0 %)      9 (9.1 %)      10 (58.3 %)     13 (8.3 %)
+        Total: 389.8%
+Initial condition solution time: CPU = 417 us, elapsed = 419.14 us.
+Intrinsic tran analysis time:    CPU = 7.367 ms, elapsed = 3.3679 ms.
+Total time required for tran analysis `tran': CPU = 9.895 ms, elapsed = 4.89521 ms.
+Time accumulated: CPU = 261.652 ms, elapsed = 173.841 ms.
+Peak resident memory used = 125 Mbytes.
+
+finalTimeOP: writing operating point information to rawfile.
+
+Opening the PSF file /tmp/meas_nt_and2/psf/finalTimeOP.info ...
+modelParameter: writing model parameter values to rawfile.
+
+Opening the PSF file /tmp/meas_nt_and2/psf/modelParameter.info ...
+element: writing instance parameter values to rawfile.
+
+Opening the PSF file /tmp/meas_nt_and2/psf/element.info ...
+outputParameter: writing output parameter values to rawfile.
+
+Opening the PSF file /tmp/meas_nt_and2/psf/outputParameter.info ...
+designParamVals: writing netlist parameters to rawfile.
+
+Opening the PSFASCII file /tmp/meas_nt_and2/psf/designParamVals.info ...
+primitives: writing primitives to rawfile.
+
+Opening the PSFASCII file /tmp/meas_nt_and2/psf/primitives.info.primitives ...
+subckts: writing subcircuits to rawfile.
+
+Opening the PSFASCII file /tmp/meas_nt_and2/psf/subckts.info.subckts ...
+Licensing Information:
+Lic Summary:
+[20:13:58.085033] Cdslmd servers:/home/dhruv/cadence/cadence_self_installed/license/license.dat
+[20:13:58.085046] Feature usage summary:
+[20:13:58.085046] Virtuoso_Spectre
+
+
+Aggregate audit (8:13:58 PM, Tue Dec 8, 2026):
+Time used: CPU = 271 ms, elapsed = 271 ms, util. = 100%.
+Time spent in licensing: elapsed = 16.8 ms, percentage of total = 6.2%.
+Peak memory used = 127 Mbytes.
+Simulation started at: 8:13:57 PM, Tue Dec 8, 2026, ended at: 8:13:58 PM, Tue Dec 8, 2026, with elapsed time (wall clock): 271 ms.
+spectre completes with 0 errors, 1 warning, and 2 notices.

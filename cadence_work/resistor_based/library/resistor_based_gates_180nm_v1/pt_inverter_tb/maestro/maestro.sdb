@@ -6,11 +6,11 @@
 		</corners>
 		<overwritehistory>0</overwritehistory>
 		<tests>
-			<test>resistor_based_gates_180nm_v1:st_inverter_tb:1
+			<test>resistor_based_gates_180nm_v1:pt_inverter_tb:1
 				<tool>ADE</tool>
 				<tooloptions>
 					<option>cell
-						<value>st_inverter_tb</value>
+						<value>pt_inverter_tb</value>
 					</option>
 					<option>lib
 						<value>resistor_based_gates_180nm_v1</value>
@@ -30,7 +30,7 @@
 				</tooloptions>
 				<origoptions>
 					<option>cell
-						<value>st_inverter_tb</value>
+						<value>pt_inverter_tb</value>
 					</option>
 					<option>lib
 						<value>resistor_based_gates_180nm_v1</value>
@@ -53,7 +53,7 @@
 		</extensions>
 		<currentmode>Single Run, Sweeps and Corners</currentmode>
 		<checksasserts netlist="0">
-			<test netlist="0" netlistscope="all">basic_gates_180nm_v1:sti_inverter_tb:1</test>
+			<test netlist="0" netlistscope="all">resistor_based_gates_180nm_v1:pt_inverter_tb:1</test>
 		</checksasserts>
 		<plottingoptions>
 			<plottingoption>waveformtemplate

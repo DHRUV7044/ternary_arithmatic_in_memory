@@ -3,3 +3,5 @@ SOFTINCLUDE $MAIN_CDS_LIB_PATH/cds.lib
 DEFINE multi_voltage_genrator_v1 /home/dhruv/ternary_arithmatic_in_memory/cadence_work/multi_voltage_based/library/multi_voltage_genrator_v1
 DEFINE ratio_mos_based_gates_180nm_v1 /home/dhruv/ternary_arithmatic_in_memory/cadence_work/ratio_based/library/ratio_mos_based_gates_180nm_v1
 DEFINE resistor_based_gates_180nm_v1 /home/dhruv/ternary_arithmatic_in_memory/cadence_work/resistor_based/library/resistor_based_gates_180nm_v1
+#Removed by ddDeleteObj: DEFINE binary_gates /home/dhruv/ternary_arithmatic_in_memory/cadence_work/binary_components/library/binary_gates
+DEFINE binary_components /home/dhruv/ternary_arithmatic_in_memory/cadence_work/binary_components/library/binary_components

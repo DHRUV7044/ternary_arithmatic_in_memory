@@ -1,0 +1,4 @@
+analysis(tran fields enable (t))
+analysis(tran fields stop "9000n")
+analysis(tran fields errpreset "moderate")
+analysis(tran options method "trap")

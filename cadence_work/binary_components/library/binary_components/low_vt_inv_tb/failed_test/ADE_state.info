@@ -1,0 +1,3 @@
+projectDir = '"~/simulation"
+designInfo = '("binary_components" "low_vt_inv_tb" "schematic" "spectre")
+descriptionText = "None"

@@ -1,4 +1,4 @@
-//Revision 4
+//Revision 1
 //NOTE
 // Default template for spectre
 // Note:
@@ -6,8 +6,8 @@
 //      fields with the actual names used by your design.
 //END_NOTE
 
-config pt_inverter_tb;
-design resistor_based_gates_180nm_v1.pt_inverter_tb:schematic;
+config st_nand2_tb;
+design resistor_based_gates_180nm_v1.st_nand2_tb:schematic;
 liblist myLib;
 
 viewlist spectre, cmos_sch, \cmos.sch , schematic, veriloga, ahdl, pspice, dspf;

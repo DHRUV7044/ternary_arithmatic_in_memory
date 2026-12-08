@@ -1,0 +1,74 @@
+_outputList = nil
+_envSaveOptions = nil
+savedComponent = (let (tmp1)
+  tmp1 = make_sevOutputStruct()
+  tmp1->signal = "/t1"
+  tmp1->type = 'net
+  tmp1->selectionDetail = list(list('color list("y2" "drawing")))
+  tmp1->plot = 't
+  tmp1->save = 't
+  tmp1->index = 1
+  list(tmp1)
+)
+_outputList = nconc(_outputList savedComponent)
+savedComponent = nil
+savedComponent = (let (tmp1)
+  tmp1 = make_sevOutputStruct()
+  tmp1->signal = "/t0"
+  tmp1->type = 'net
+  tmp1->selectionDetail = list(list('color list("y3" "drawing")))
+  tmp1->plot = 't
+  tmp1->save = 't
+  tmp1->index = 2
+  list(tmp1)
+)
+_outputList = nconc(_outputList savedComponent)
+savedComponent = nil
+savedComponent = (let (tmp1)
+  tmp1 = make_sevOutputStruct()
+  tmp1->signal = "/b0"
+  tmp1->type = 'net
+  tmp1->selectionDetail = list(list('color list("y4" "drawing")))
+  tmp1->plot = 't
+  tmp1->save = 't
+  tmp1->index = 3
+  list(tmp1)
+)
+_outputList = nconc(_outputList savedComponent)
+savedComponent = nil
+savedComponent = (let (tmp1)
+  tmp1 = make_sevOutputStruct()
+  tmp1->signal = "/b1"
+  tmp1->type = 'net
+  tmp1->selectionDetail = list(list('color list("y5" "drawing")))
+  tmp1->plot = 't
+  tmp1->save = 't
+  tmp1->index = 4
+  list(tmp1)
+)
+_outputList = nconc(_outputList savedComponent)
+savedComponent = nil
+savedComponent = (let (tmp1)
+  tmp1 = make_sevOutputStruct()
+  tmp1->signal = "/b2"
+  tmp1->type = 'net
+  tmp1->selectionDetail = list(list('color list("y6" "drawing")))
+  tmp1->plot = 't
+  tmp1->save = 't
+  tmp1->index = 5
+  list(tmp1)
+)
+_outputList = nconc(_outputList savedComponent)
+savedComponent = nil
+savedComponent = (let (tmp1)
+  tmp1 = make_sevOutputStruct()
+  tmp1->signal = "/b3"
+  tmp1->type = 'net
+  tmp1->selectionDetail = list(list('color list("y7" "drawing")))
+  tmp1->plot = 't
+  tmp1->save = 't
+  tmp1->index = 6
+  list(tmp1)
+)
+_outputList = nconc(_outputList savedComponent)
+savedComponent = nil
