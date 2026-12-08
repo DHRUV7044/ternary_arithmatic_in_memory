@@ -404,7 +404,7 @@ def topo_levels(inputs, instances):
     return inst_level
 
 
-def generate_skill_and_run(mod_name, inputs, outputs, instances, lib_name, gate_lib=DEFAULT_LIB, lib_path=None, do_sim=False, do_export=False, display="v", print_mode="n", connect="w", period_ns=1000):
+def generate_skill_and_run(mod_name, inputs, outputs, instances, lib_name, gate_lib=DEFAULT_LIB, lib_path=None, do_sim=False, do_export=False, display="v", print_mode="n", connect="l", period_ns=1000):
     lib_dir = ensure_lib(lib_name, lib_path)
     inst_lvl = topo_levels(inputs, instances)
     max_lvl = max(inst_lvl.values()) if inst_lvl else 1
@@ -417,9 +417,14 @@ def generate_skill_and_run(mod_name, inputs, outputs, instances, lib_name, gate_
         by_lvl.setdefault(lvl, []).append(idx)
 
     max_rows = max((len(v) for v in by_lvl.values()), default=1)
-    y_vdd = round(max(2.5, max_rows * 1.25 + 1.5), 4)
+    y_chan_base = round((max_rows - 1) * 1.25 + 1.5, 4)
+    if connect == "w":
+        y_vdd = round(max(2.5, y_chan_base + (len(instances) + len(inputs) + 3) * 0.1875 + 0.75), 4)
+        col_w = round(4.0 + max_rows * 0.4375, 4)
+    else:
+        y_vdd = round(max(2.5, max_rows * 1.25 + 1.5), 4)
+        col_w = round(2.75 + max_rows * 0.25, 4)
     y_gnd = round(-y_vdd, 4)
-    col_w = round(2.5 + max_rows * 0.25, 4)
     x_out = round(1.5 + x_offset + max_lvl * col_w, 4)
 
     il_lines = [
@@ -591,58 +596,81 @@ procedure(cleanOpenWrite(lib cell view viewType)
             il_lines.append('dbClose(m)')
 
     if connect == "w":
-        # Build net connectivity map and route full visible wires
-        net_driver = {}   # net -> SKILL expr for point
-        net_loads = {}    # net -> list of SKILL exprs for points
+        # Build net connectivity map with (level, SKILL expr) and route via gutters + top channel
+        net_driver = {}   # net -> (drv_lvl, SKILL expr for point)
+        net_loads = {}    # net -> list of (dst_lvl, SKILL expr for point)
         for inp, pt in in_pin_pts.items():
-            net_driver[inp] = f'list({pt[0]} {pt[1]})'
-        net_driver["0"] = f'list(-1.25 {y_gnd})'
-        net_driver["2"] = f'list(-1.25 {y_vdd})'
+            net_driver[inp] = (0, f'list({pt[0]} {pt[1]})')
+        net_driver["0"] = (0, f'list(-1.25 {y_gnd})')
+        net_driver["2"] = (0, f'list(-1.25 {y_vdd})')
         if uses_const1:
-            net_driver["1"] = 'getPinWorldCenter(U_CONST1 "vout")'
+            net_driver["1"] = (0, 'getPinWorldCenter(U_CONST1 "vout")')
         for idx, (cell, inst_name, out_pins, in_pins) in enumerate(instances):
+            lvl = inst_lvl[idx]
             for pin_name, out_net in out_pins:
-                net_driver[out_net] = f'getPinWorldCenter({inst_name} "{pin_name}")'
+                net_driver[out_net] = (lvl, f'getPinWorldCenter({inst_name} "{pin_name}")')
             for pin_name, in_net in in_pins:
-                net_loads.setdefault(in_net, []).append(f'getPinWorldCenter({inst_name} "{pin_name}")')
+                net_loads.setdefault(in_net, []).append((lvl, f'getPinWorldCenter({inst_name} "{pin_name}")'))
         for outp, pt in out_pin_pts.items():
-            net_loads.setdefault(outp, []).append(f'list({pt[0]} {pt[1]})')
+            net_loads.setdefault(outp, []).append((max_lvl + 1, f'list({pt[0]} {pt[1]})'))
 
-        # Route each net with a dedicated vertical trunk x_trk
         in_trk_idx = 0
-        int_trk_idx = 0
-        for net, src_expr in net_driver.items():
-            dst_exprs = net_loads.get(net, [])
-            if not dst_exprs:
+        lvl_out_trk = {}
+        lvl_in_trk = {}
+        chan_idx = 0
+
+        for net, (drv_lvl, src_expr) in net_driver.items():
+            dst_list = net_loads.get(net, [])
+            if not dst_list:
                 continue
-            if net in in_pin_pts or net in ("0", "2"):
+
+            if net == "1":
+                x_trk = round(0.75 + 1.5, 4)
+            elif drv_lvl == 0:
                 x_trk = round(-0.75 + in_trk_idx * 0.1875, 4)
                 in_trk_idx += 1
-            elif net == "1":
-                x_trk = round(0.75 + 1.5625, 4)
             else:
-                # Find driver level
-                drv_lvl = 1
-                for idx, (_, _, out_pins, _) in enumerate(instances):
-                    if any(onet == net for _, onet in out_pins):
-                        drv_lvl = inst_lvl[idx]
-                        break
-                x_trk = round(0.75 + x_offset + (drv_lvl - 1) * col_w + 1.5625 + (int_trk_idx % 6) * 0.125, 4)
-                int_trk_idx += 1
+                t_i = lvl_out_trk.get(drv_lvl, 0)
+                lvl_out_trk[drv_lvl] = t_i + 1
+                x_trk = round(0.75 + x_offset + (drv_lvl - 1) * col_w + 1.5 + t_i * 0.1875, 4)
 
-            if len(dst_exprs) == 1 and net not in in_pin_pts:
-                # Direct 2-segment L-wire for 1-to-1 net
-                il_lines.append(f'wireL(cv {src_expr} {dst_exprs[0]} t)')
-            else:
-                il_lines.append(f'sp = {src_expr}')
-                il_lines.append(f'wireSeg(cv sp list({x_trk} cadr(sp)))')
-                il_lines.append('ys = list(cadr(sp))')
-                for de in dst_exprs:
-                    il_lines.append(f'dp = {de}')
-                    il_lines.append(f'wireSeg(cv list({x_trk} cadr(dp)) dp)')
-                    il_lines.append('ys = cons(cadr(dp) ys)')
-                il_lines.append('ys = sort(ys \x27lessp)')
-                il_lines.append(f'for(k 0 length(ys)-2 wireSeg(cv list({x_trk} nth(k ys)) list({x_trk} nth(k+1 ys))))')
+            adj_dsts = [de for dl, de in dst_list if dl == drv_lvl + 1]
+            skip_by_lvl = {}
+            for dl, de in dst_list:
+                if dl != drv_lvl + 1:
+                    skip_by_lvl.setdefault(dl, []).append(de)
+
+            il_lines.append(f'sp = {src_expr}')
+            il_lines.append(f'wireSeg(cv sp list({x_trk} cadr(sp)))')
+            il_lines.append('ys = list(cadr(sp))')
+
+            for de in adj_dsts:
+                il_lines.append(f'dp = {de}')
+                il_lines.append(f'wireSeg(cv list({x_trk} cadr(dp)) dp)')
+                il_lines.append('ys = cons(cadr(dp) ys)')
+
+            if skip_by_lvl:
+                y_chan = round(y_chan_base + chan_idx * 0.1875, 4)
+                chan_idx += 1
+                il_lines.append(f'ys = cons({y_chan} ys)')
+                for dl, des in sorted(skip_by_lvl.items()):
+                    if dl > max_lvl:
+                        x_in_trk = round(x_out - 0.5 - lvl_in_trk.get(dl, 0) * 0.1875, 4)
+                    else:
+                        x_base_dl = 0.75 + x_offset + (dl - 1) * col_w
+                        x_in_trk = round(x_base_dl - 0.5 - lvl_in_trk.get(dl, 0) * 0.1875, 4)
+                    lvl_in_trk[dl] = lvl_in_trk.get(dl, 0) + 1
+                    il_lines.append(f'wireSeg(cv list({x_trk} {y_chan}) list({x_in_trk} {y_chan}))')
+                    il_lines.append(f'ys_in = list({y_chan})')
+                    for de in des:
+                        il_lines.append(f'dp = {de}')
+                        il_lines.append(f'wireSeg(cv list({x_in_trk} cadr(dp)) dp)')
+                        il_lines.append('ys_in = cons(cadr(dp) ys_in)')
+                    il_lines.append('ys_in = sort(ys_in \x27lessp)')
+                    il_lines.append(f'for(k 0 length(ys_in)-2 wireSeg(cv list({x_in_trk} nth(k ys_in)) list({x_in_trk} nth(k+1 ys_in))))')
+
+            il_lines.append('ys = sort(ys \x27lessp)')
+            il_lines.append(f'for(k 0 length(ys)-2 wireSeg(cv list({x_trk} nth(k ys)) list({x_trk} nth(k+1 ys))))')
 
     il_lines.extend([
         f'printf("schCheck {mod_name}: %L\\n" schCheck(cv))',
@@ -908,7 +936,7 @@ def main():
     ap.add_argument("--sim", action="store_true", help="Run OCEAN/Spectre verification from config view on the top module")
     ap.add_argument("--display", choices=["v", "l"], default="v", help="Display mode for --sim: 'v' for voltages (default), 'l' for logic levels (0, 1, 2)")
     ap.add_argument("--print", dest="print_mode", choices=["t", "n"], default="n", help="Print format for --sim: 'n' for normal (default), 't' for table")
-    ap.add_argument("--connect", choices=["w", "l"], default="w", help="Connection style: 'w' for wires (default), 'l' for wire labels")
+    ap.add_argument("--connect", choices=["w", "l"], default="l", help="Connection style: 'l' for wire labels (default, safe for all circuits), 'w' for full wires")
     ap.add_argument("--period", type=int, default=1000, help="State duration in ns for testbench PWL (default: 1000)")
     ap.add_argument("--export", action="store_true", help="Export white-background Cadence schematic and ViVA waveform PNGs")
     args = ap.parse_args()

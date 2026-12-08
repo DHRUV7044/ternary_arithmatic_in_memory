@@ -1,0 +1,38 @@
+\contentsline {figure}{\numberline {1}{\ignorespaces Proposed Level 1 peripheral-circuit-based ternary SRAM-CIM architecture.}}{9}{figure.caption.1}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Comparison of SRAM-CIM integration levels (shaded blocks indicate primary computation location).}}{15}{figure.caption.3}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Cadence schematic of \texttt {st\_inverter}.}}{17}{figure.caption.4}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Cadence schematic of \texttt {pt\_inverter}.}}{18}{figure.caption.5}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Cadence schematic of \texttt {nt\_inverter}.}}{19}{figure.caption.6}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Cadence schematic of \texttt {st\_nand2}.}}{20}{figure.caption.7}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Cadence schematic of \texttt {pt\_nand2}.}}{21}{figure.caption.8}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Cadence schematic of \texttt {nt\_nand2}.}}{22}{figure.caption.9}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Cadence schematic of \texttt {st\_nor2}.}}{23}{figure.caption.10}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Cadence schematic of \texttt {pt\_nor2}.}}{24}{figure.caption.11}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Cadence schematic of \texttt {nt\_nor2}.}}{25}{figure.caption.12}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Cadence schematic of \texttt {st\_or2}.}}{26}{figure.caption.13}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Cadence schematic of \texttt {pt\_or2}.}}{27}{figure.caption.14}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Cadence schematic of \texttt {nt\_or2}.}}{28}{figure.caption.15}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Cadence schematic of \texttt {st\_and2}.}}{29}{figure.caption.16}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Cadence schematic of \texttt {pt\_and2}.}}{30}{figure.caption.17}%
+\contentsline {figure}{\numberline {17}{\ignorespaces Cadence schematic of \texttt {nt\_and2}.}}{31}{figure.caption.18}%
+\contentsline {figure}{\numberline {18}{\ignorespaces Cadence schematic of \texttt {st\_xor2}.}}{32}{figure.caption.19}%
+\contentsline {figure}{\numberline {19}{\ignorespaces DC Voltage Transfer Characteristic (\texttt {vin} and \texttt {vout}) of \texttt {st\_inverter}.}}{33}{figure.caption.20}%
+\contentsline {figure}{\numberline {20}{\ignorespaces Transient waveform of \texttt {st\_inverter} (one signal per row).}}{34}{figure.caption.21}%
+\contentsline {figure}{\numberline {21}{\ignorespaces DC Voltage Transfer Characteristic (\texttt {vin} and \texttt {vout}) of \texttt {pt\_inverter}.}}{35}{figure.caption.22}%
+\contentsline {figure}{\numberline {22}{\ignorespaces Transient waveform of \texttt {pt\_inverter} (one signal per row).}}{35}{figure.caption.23}%
+\contentsline {figure}{\numberline {23}{\ignorespaces DC Voltage Transfer Characteristic (\texttt {vin} and \texttt {vout}) of \texttt {nt\_inverter}.}}{36}{figure.caption.24}%
+\contentsline {figure}{\numberline {24}{\ignorespaces Transient waveform of \texttt {nt\_inverter} (one signal per row).}}{36}{figure.caption.25}%
+\contentsline {figure}{\numberline {25}{\ignorespaces 9-state transient waveform of \texttt {st\_nand2} (one signal per row).}}{37}{figure.caption.27}%
+\contentsline {figure}{\numberline {26}{\ignorespaces 9-state transient waveform of \texttt {pt\_nand2} (one signal per row).}}{38}{figure.caption.28}%
+\contentsline {figure}{\numberline {27}{\ignorespaces 9-state transient waveform of \texttt {nt\_nand2} (one signal per row).}}{38}{figure.caption.29}%
+\contentsline {figure}{\numberline {28}{\ignorespaces 9-state transient waveform of \texttt {st\_nor2} (one signal per row).}}{39}{figure.caption.30}%
+\contentsline {figure}{\numberline {29}{\ignorespaces 9-state transient waveform of \texttt {pt\_nor2} (one signal per row).}}{39}{figure.caption.31}%
+\contentsline {figure}{\numberline {30}{\ignorespaces 9-state transient waveform of \texttt {nt\_nor2} (one signal per row).}}{40}{figure.caption.32}%
+\contentsline {figure}{\numberline {31}{\ignorespaces 9-state transient waveform of \texttt {st\_or2} (one signal per row).}}{40}{figure.caption.33}%
+\contentsline {figure}{\numberline {32}{\ignorespaces 9-state transient waveform of \texttt {pt\_or2} (one signal per row).}}{41}{figure.caption.34}%
+\contentsline {figure}{\numberline {33}{\ignorespaces 9-state transient waveform of \texttt {nt\_or2} (one signal per row).}}{42}{figure.caption.35}%
+\contentsline {figure}{\numberline {34}{\ignorespaces 9-state transient waveform of \texttt {st\_and2} (one signal per row).}}{42}{figure.caption.36}%
+\contentsline {figure}{\numberline {35}{\ignorespaces 9-state transient waveform of \texttt {pt\_and2} (one signal per row).}}{43}{figure.caption.37}%
+\contentsline {figure}{\numberline {36}{\ignorespaces 9-state transient waveform of \texttt {nt\_and2} (one signal per row).}}{44}{figure.caption.38}%
+\contentsline {figure}{\numberline {37}{\ignorespaces 9-state transient waveform of \texttt {st\_xor2} (one signal per row).}}{44}{figure.caption.39}%
+\contentsline {figure}{\numberline {38}{\ignorespaces Planned development roadmap from Phase 1 gate-level implementation to Phase 3 Level 2 bit-line computation.}}{46}{figure.caption.41}%

@@ -1,0 +1,2061 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{needspace}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\ifLuaTeX
+  \usepackage{luacolor}
+  \usepackage[soul]{lua-ul}
+\else
+  \usepackage{soul}
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+
+% ---- spacing and layout (added) ----
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{16pt plus 4pt minus 2pt}{8pt plus 2pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 3pt minus 2pt}{6pt plus 2pt}
+\titlespacing*{\subsubsection}{0pt}{10pt plus 2pt minus 2pt}{4pt plus 2pt}
+\renewcommand{\baselinestretch}{1.15}
+\raggedbottom
+
+\makeatletter
+\newcommand{\figdirssch}{../../cadence_work/resistor_based/circuit_simulation/cadence_schematics,images/schematics,images,.}
+\newcommand{\figdirswav}{../../cadence_work/resistor_based/circuit_simulation/cadence_waveforms,images/waveforms,images,.}
+\newcommand{\figimg}[3]{%
+  \gdef\figfile{}%
+  \edef\figlist{\csname figdirs#2\endcsname}%
+  \@for\figd:=\figlist\do{%
+    \IfFileExists{\figd/#3}{\ifx\figfile\@empty\xdef\figfile{\figd/#3}\fi}{}}%
+  \ifx\figfile\@empty
+    \PackageWarning{figimg}{Image not found: #3}%
+    \fbox{\parbox[c][3cm][c]{#1\linewidth}{\centering\small Image not found:\\\detokenize{#3}}}%
+  \else
+    \includegraphics[width=#1\linewidth,height=0.30\textheight,keepaspectratio]{\figfile}%
+  \fi}
+\makeatother
+
+\author{Dhruv Shingala \and Samyak Chadaga \and Anmol Baranwal}
+\date{}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit, backgrounds}
+\begin{document}
+
+\clearpage
+
+\section{Acknowledgements}\label{acknowledgements}
+
+We would like to express our sincere gratitude to our project guide,
+Dr.\ Sandeep Mishra, for guidance, valuable suggestions and support
+throughout the initial study and planning of this project. We also thank
+the faculty members of the Department of Electronics Engineering, SVNIT,
+for providing the academic environment and resources required for this
+work. Finally, we acknowledge the authors of the books and research
+papers consulted during the study of ternary logic and SRAM-based
+compute-in-memory architectures.
+
+Dhruv Shingala, Samyak Chadaga, and Anmol Baranwal
+
+Department of Electronics Engineering
+
+Sardar Vallabhbhai National Institute of Technology, Surat
+
+December 2026
+
+\clearpage
+
+\section{Abstract}\label{abstract}
+
+The increasing demand for data-intensive computation has highlighted the
+limitations of conventional processor-memory organization, particularly
+the energy and latency associated with repeated data movement between
+memory and processing units. Compute-in-Memory (CIM) is an architectural
+approach that seeks to reduce this overhead by performing selected
+computations within or in close association with the memory subsystem.
+In parallel, multiple-valued logic, particularly ternary logic, offers
+an alternative to binary representation by using three logic states.
+
+This project proposes a CMOS-based ternary arithmetic computing
+architecture integrated with an SRAM macro. The selected ternary
+representation is unbalanced ternary, with nominal logic levels of 0,
+VDD/2 and VDD. In the initial implementation, SRAM stores binary
+operands. Selected data is transferred to shared local peripheral
+circuitry, where a binary-to-ternary encoder converts the operands for
+processing by a ternary computational unit. The computed ternary result
+is converted back into binary by a shared decoder and written into SRAM.
+The proposed approach is classified as peripheral-circuit-based SRAM
+computation; computation inside the individual SRAM bit-cell is not part
+of the present initial scope.
+
+The current stage of the project focuses on the study of ternary logic
+fundamentals, CMOS ternary arithmetic circuits and SRAM-based CIM
+architectures, and on defining the proposed system architecture.
+Circuit-level implementation and quantitative evaluation of delay, power
+and area are subsequent stages. No measured performance improvement is
+claimed at this stage.
+
+\clearpage
+\section*{Table of Contents}
+\addcontentsline{toc}{section}{Table of Contents}
+\begingroup
+\normalsize
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\baselinestretch}{1.0}\selectfont
+\newcommand{\tocitem}[2]{\noindent\hyperref[#1]{#2}\dotfill\hyperref[#1]{\pageref*{#1}}\par}
+\newcommand{\tocsubitem}[2]{\noindent\hspace*{1em}\hyperref[#1]{#2}\dotfill\hyperref[#1]{\pageref*{#1}}\par}
+\textbf{Page}\par
+\vspace{2pt}
+\tocitem{acknowledgements}{Acknowledgements}
+\tocitem{abstract}{Abstract}
+\tocitem{list-of-figures}{List of Figures}
+\tocitem{list-of-tables}{List of Tables}
+\tocitem{list-of-abbreviations}{List of Abbreviations}
+\vspace{3pt}
+\textbf{Chapters}\par
+\tocitem{chapter-1-introduction}{1 Introduction}
+\tocsubitem{background}{1.1 Background}
+\tocsubitem{limitations-of-conventional-memory-processor-organization}{1.2 Limitations of Conventional Memory-Processor Organization}
+\tocsubitem{multiple-valued-logic-and-ternary-representation}{1.3 Multiple-Valued Logic and Ternary Representation}
+\tocsubitem{cmos-ternary-logic}{1.4 CMOS Ternary Logic}
+\tocsubitem{sram-and-compute-in-memory}{1.5 SRAM and Compute-in-Memory}
+\tocsubitem{proposed-ternary-sram-cim-architecture}{1.6 Proposed Ternary SRAM-CIM Architecture}
+\tocsubitem{problem-statement}{1.7 Problem Statement}
+\tocsubitem{objectives}{1.8 Objectives}
+\tocsubitem{proposed-methodology}{1.9 Proposed Methodology}
+\tocsubitem{scope-of-the-present-work}{1.10 Scope of the Present Work}
+\tocitem{chapter-2-literature-survey}{2 Literature Survey}
+\tocsubitem{introduction}{2.1 Introduction}
+\tocsubitem{books-used-for-ternary-logic-fundamentals}{2.2 Books Used for Ternary Logic Fundamentals}
+\tocsubitem{cmos-ternary-arithmetic-circuits}{2.3 CMOS Ternary Arithmetic Circuits}
+\tocsubitem{sram-based-compute-in-memory-architectures}{2.4 SRAM-Based Compute-in-Memory Architectures}
+\tocsubitem{ternary-computation-in-sram}{2.5 Ternary Computation in SRAM}
+\tocsubitem{comparative-summary-and-features-considered-for-the-proposed-work}{2.6 Comparative Summary and Features Considered for the Proposed Work}
+\tocsubitem{research-gap-and-project-motivation}{2.7 Research Gap and Project Motivation}
+\tocitem{chapter-3-design}{3 Design}
+\tocsubitem{design-alternatives}{3.1 Design Alternatives}
+\tocsubitem{selected-design-level-1-peripheral-circuit-based-computation}{3.2 Selected Design: Level 1 Peripheral-Circuit-Based Computation}
+\tocsubitem{reason-for-selecting-level-1}{3.3 Reason for Selecting Level 1}
+\tocsubitem{selected-ternary-representation}{3.4 Selected Ternary Representation}
+\tocsubitem{functional-blocks-of-the-selected-design}{3.5 Functional Blocks of the Selected Design}
+\tocsubitem{design-scope-and-assumptions}{3.6 Design Scope and Assumptions}
+\tocitem{chapter-4-implementation}{4 Implementation}
+\tocsubitem{ch4-inv}{4.1 Ternary Inverters}
+\tocsubitem{ch4-nand2}{4.2 Ternary NAND2 Gates}
+\tocsubitem{ch4-nor2}{4.3 Ternary NOR2 Gates}
+\tocsubitem{ch4-or2}{4.4 Ternary OR2 Gates}
+\tocsubitem{ch4-and2}{4.5 Ternary AND2 Gates}
+\tocsubitem{ch4-xor2}{4.6 Standard Ternary XOR2 (\texttt{st\_xor2})}
+\tocitem{chapter-5-simulation-results}{5 Simulation Results: Waveforms and Delays}
+\tocsubitem{ch5-inv}{5.1 Ternary Inverters}
+\tocsubitem{ch5-nand2}{5.2 Ternary NAND2 Gates}
+\tocsubitem{ch5-nor2}{5.3 Ternary NOR2 Gates}
+\tocsubitem{ch5-or2}{5.4 Ternary OR2 Gates}
+\tocsubitem{ch5-and2}{5.5 Ternary AND2 Gates}
+\tocsubitem{ch5-xor2}{5.6 Standard Ternary XOR2 (\texttt{st\_xor2})}
+\tocsubitem{ch5-summary}{5.7 Summary of All Gate Propagation Delays}
+\tocitem{chapter-6-conclusion-and-future-scope}{6 Conclusion and Future Scope}
+\tocitem{references}{References}
+\endgroup
+\clearpage
+
+\section*{List of Figures}
+\label{list-of-figures}
+\addcontentsline{toc}{section}{List of Figures}
+\begingroup
+\setlength{\parskip}{0pt}
+\renewcommand{\baselinestretch}{1.0}\selectfont
+\makeatletter
+\@starttoc{lof}
+\makeatother
+\endgroup
+
+\clearpage
+
+\section*{List of Tables}
+\label{list-of-tables}
+\addcontentsline{toc}{section}{List of Tables}
+\begingroup
+\normalsize
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\baselinestretch}{1.0}\selectfont
+\newcommand{\lotitem}[2]{\noindent\hyperref[#1]{#2}\dotfill\hyperref[#1]{\pageref*{#1}}\par}
+\textbf{Page}\par
+\vspace{4pt}
+\lotitem{bm_tab2_1}{2.1 Comparative summary of the reviewed sources}
+\lotitem{tab-inv-delays}{5.1 Propagation delay comparison across all three ternary inverters}
+\lotitem{tab-all-delays}{5.2 Measured 50\%-crossing propagation delays for all 16 ternary gates}
+\endgroup
+
+\clearpage
+
+\section{List of Abbreviations}\label{list-of-abbreviations}
+
+\begin{tabular}{@{}ll@{}}
+\textbf{ADC} & Analog-to-Digital Converter \\
+\textbf{ALU} & Arithmetic Logic Unit \\
+\textbf{CAM} & Content-Addressable Memory \\
+\textbf{CIM} & Compute-in-Memory \\
+\textbf{CMOS} & Complementary Metal-Oxide-Semiconductor \\
+\textbf{DC} & Direct Current \\
+\textbf{MAC} & Multiply-Accumulate \\
+\textbf{MOS} & Metal-Oxide-Semiconductor \\
+\textbf{MVL} & Multiple-Valued Logic \\
+\textbf{NM} & Noise Margin \\
+\textbf{NMOS} & N-type Metal-Oxide-Semiconductor \\
+\textbf{NTI} & Negative Ternary Inverter \\
+\textbf{PDP} & Power-Delay Product \\
+\textbf{PMOS} & P-type Metal-Oxide-Semiconductor \\
+\textbf{PPA} & Power, Performance and Area \\
+\textbf{PTI} & Positive Ternary Inverter \\
+\textbf{SRAM} & Static Random Access Memory \\
+\textbf{STI} & Standard Ternary Inverter \\
+\textbf{SVNIT} & Sardar Vallabhbhai National Institute of Technology \\
+\textbf{TCAM} & Ternary Content-Addressable Memory \\
+\textbf{VDD} & Supply Voltage \\
+\textbf{VTC} & Voltage Transfer Characteristic \\
+\end{tabular}
+\clearpage
+\section{\texorpdfstring{Chapter 1\\
+Introduction}{Chapter 1 Introduction}}\label{chapter-1-introduction}
+
+This chapter introduces the background of digital computing and the
+limitations associated with conventional memory-processor organization.
+It presents the fundamentals of multiple-valued logic, unbalanced
+ternary representation, CMOS ternary logic and SRAM-based
+Compute-in-Memory. The chapter concludes with the problem statement,
+objectives, methodology and scope of the present study.
+
+\subsection{1.1 Background}\label{background}
+
+Digital systems are predominantly implemented using binary logic, in
+which information is represented by two discrete logic states,
+conventionally denoted by 0 and 1. Binary logic has become the
+foundation of modern digital electronics because it is compatible with
+CMOS circuit implementation and provides well-established methods for
+designing logic gates, arithmetic units, memories and processors.
+
+As digital applications continue to process increasingly large volumes
+of data, the movement of data between memory and processing units
+becomes an important factor in overall system performance. This
+motivates research into architectures that reduce unnecessary data
+transfer and explore alternative ways of representing and processing
+information.
+
+Multiple-valued logic (MVL) extends the conventional two-state logic
+system by allowing more than two discrete logic values. Ternary logic is
+a three-valued form of MVL and uses three distinct states [8], [15]. The present
+project investigates the use of CMOS ternary arithmetic in an
+SRAM-associated computing architecture [3], [4], [7], [8], [15].
+
+\subsection{1.2 Limitations of Conventional Memory-Processor
+Organization}\label{limitations-of-conventional-memory-processor-organization}
+
+In a conventional von Neumann-style organization, memory stores
+instructions and data, while a processor performs the required
+operations. Data must be transferred from memory to the processor and,
+after computation, results may need to be transferred back to memory.
+For data-intensive workloads, repeated communication between the two
+units can contribute significantly to latency, bandwidth demand and
+energy consumption. This limitation is commonly described as the memory
+wall [9]--[11].
+
+Compute-in-Memory is one approach proposed to reduce this overhead.
+Instead of moving every operand to a physically separate processing
+unit, selected operations are performed within the memory macro or using
+its local circuitry. The precise degree of integration varies across
+architectures. Some designs use peripheral circuits, while others use
+bit-line computation or computation integrated into the memory bit-cell.
+
+\subsection{1.3 Multiple-Valued Logic and Ternary
+Representation}\label{multiple-valued-logic-and-ternary-representation}
+
+Multiple-valued logic represents information using more than two
+discrete logic states. A ternary system uses three values, commonly
+denoted as 0, 1 and 2 in an unbalanced representation. The corresponding
+numerical value of a multi-trit number is determined by its positional
+weights in base three.
+
+The project adopts unbalanced ternary representation. At the circuit
+level, the three nominal voltage levels are defined as 0, VDD/2 and VDD.
+Thus, the logical trit values 0, 1 and 2 correspond respectively to the
+low, intermediate and high voltage levels. These are the intended
+nominal levels for the proposed design; practical output levels and
+their tolerances will need to be verified during circuit implementation.
+
+A ternary digit is called a trit. Since each trit can represent one of
+three possible states, ternary logic provides a different representation
+from binary logic. However, the use of three states also requires
+circuits capable of generating, transmitting and distinguishing the
+three levels reliably.
+
+\subsection{1.4 CMOS Ternary Logic}\label{cmos-ternary-logic}
+
+CMOS technology is widely used for implementing digital integrated
+circuits. CMOS ternary logic seeks to realize three-valued logic
+functions using MOS transistors and suitable circuit structures. The
+literature describes ternary inverters, AND/OR functions, arithmetic
+circuits and other building blocks. Different ternary logic families and
+circuit techniques may be used depending on the required function and
+voltage characteristics [3], [4], [7], [8], [15].
+
+For the present project, the selected logic convention is unbalanced
+ternary with the nominal voltage mapping 0, VDD/2 and VDD. The detailed
+transistor-level realization of gates and arithmetic functions is part
+of the subsequent design work. At the current reporting stage, the focus
+is on establishing the representation and selecting relevant prior work
+rather than claiming that these circuits have already been implemented.
+
+\subsection{1.5 SRAM and
+Compute-in-Memory}\label{sram-and-compute-in-memory}
+
+Static Random Access Memory (SRAM) is a volatile memory commonly used
+for on-chip data storage. Conventional SRAM arrays consist of memory
+bit-cells arranged in rows and columns, together with row decoders,
+bit-lines, sense circuitry and write circuitry. The organization of
+these peripheral circuits influences the access and operation of the
+memory.
+
+SRAM-based CIM architectures extend the memory macro so that selected
+computations can be performed using circuitry associated with the array.
+The computation may be implemented using local peripheral circuits,
+bit-line behaviour or additional transistors in the bit-cell. These
+approaches differ in their degree of integration, circuit complexity and
+potential data-movement reduction [5], [9]--[14].
+
+The combination of ternary logic and SRAM-based computation is of
+interest because it brings together an alternative logic representation
+and an architectural approach intended to reduce data movement. The
+feasibility and usefulness of such a combination depend on the circuit
+implementation and must be assessed through design and simulation.
+
+\subsection{1.6 Proposed Ternary SRAM-CIM
+Architecture}\label{proposed-ternary-sram-cim-architecture}
+
+The proposed architecture consists of an SRAM array, a shared
+binary-to-ternary encoder, a ternary computational unit, a shared
+ternary-to-binary decoder and local write-back circuitry. The intended
+sequence of operation is as follows:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Binary operands are stored in the SRAM array.
+\item
+  Selected operand data is read and made available to the local
+  peripheral computation path.
+\item
+  The shared binary-to-ternary encoder converts the selected binary
+  operands into the adopted unbalanced ternary representation.
+\item
+  The ternary computational unit performs the selected arithmetic or
+  logic operation.
+\item
+  The shared ternary-to-binary decoder converts the ternary result into
+  binary form.
+\item
+  The binary result is written back into the SRAM array.
+\end{enumerate}
+
+The encoder and decoder are shared blocks rather than circuits
+replicated in every SRAM bit-cell. Their exact width, throughput and
+sharing arrangement will depend on the final word width and degree of
+parallelism selected during implementation. The current architecture is
+a proposal; detailed circuit partitioning and timing will be established
+during design.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.8cm and 1.0cm,
+    block/.style={rectangle, draw=black, thick, rounded corners=2pt, align=center, minimum height=1.1cm, minimum width=2.4cm, font=\small},
+    sram/.style={block, fill=blue!10, minimum width=2.8cm, minimum height=2.6cm},
+    conv/.style={block, fill=orange!12},
+    comp/.style={block, fill=green!12, minimum width=2.8cm},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick}
+]
+
+% Nodes
+\node[sram] (sram) {\textbf{SRAM Array}\\(Binary Storage)};
+\node[conv, right=1.2cm of sram.north east, anchor=north west] (enc) {\textbf{Shared B-to-T}\\Encoder};
+\node[comp, right=1.2cm of enc] (tcu) {\textbf{Ternary}\\Computational Unit};
+\node[conv, below=0.8cm of tcu] (dec) {\textbf{Shared T-to-B}\\Decoder};
+\node[block, fill=gray!10, left=1.2cm of dec] (wb) {\textbf{Write-Back \&}\\Control Circuitry};
+
+% Peripheral bounding box
+\begin{scope}[on background layer]
+    \node[draw=black!60, dashed, rounded corners=4pt, fill=gray!4, inner sep=10pt,
+          fit=(enc) (tcu) (dec) (wb),
+          label={[font=\footnotesize\bfseries]above:Level 1 Local Peripheral Circuitry}] (periph) {};
+\end{scope}
+
+% Arrows
+\draw[arrow] (sram.east |- enc.west) -- node[above, font=\scriptsize]{Binary} (enc.west);
+\draw[arrow] (enc.east) -- node[above, font=\scriptsize]{Trit} (tcu.west);
+\draw[arrow] (tcu.south) -- node[right, font=\scriptsize]{Trit Result} (dec.north);
+\draw[arrow] (dec.west) -- node[above, font=\scriptsize]{Binary} (wb.east);
+\draw[arrow] (wb.west) -- node[above, font=\scriptsize]{Write} (sram.east |- wb.west);
+
+\end{tikzpicture}
+\caption{Proposed Level 1 peripheral-circuit-based ternary SRAM-CIM architecture.}
+\label{fig:level1_arch}
+\end{figure}
+
+\subsection{1.7 Problem Statement}\label{problem-statement}
+
+The project investigates the use of CMOS-based unbalanced ternary
+arithmetic in association with SRAM. The study focuses on understanding
+ternary logic functions, examining CMOS implementations of ternary
+arithmetic and exploring how ternary computation can be incorporated
+into a memory-oriented computing system. The feasibility and
+circuit-level characteristics of the selected approach will be
+established through subsequent design and simulation.
+
+\subsection{1.8 Objectives}\label{objectives}
+
+\begin{itemize}
+\item
+  Study the fundamentals of multiple-valued logic and unbalanced ternary
+  representation.
+\item
+  Study CMOS implementations of ternary logic and arithmetic circuits.
+\item
+  Study SRAM architecture and existing SRAM-based Compute-in-Memory
+  techniques.
+\item
+  Study possible ways of associating ternary computation with SRAM-based
+  memory architectures.
+\item
+  Develop and verify the required ternary logic and arithmetic circuit
+  blocks in subsequent stages.
+\item
+  Evaluate the implemented design using appropriate circuit-level
+  measures such as functionality, delay, power and area, when
+  implementation is completed.
+\end{itemize}
+
+\subsection{1.9 Proposed Methodology}\label{proposed-methodology}
+
+The work is planned in stages. First, the fundamentals of ternary logic
+and SRAM-based computation are studied through books and research
+papers. The required logic functions and possible CMOS circuit
+techniques are then examined. The selected design direction is developed
+in the next stage, followed by transistor-level implementation,
+block-level verification and system integration. Finally, the completed
+design is evaluated using functional and circuit-level measures.
+
+\subsection{1.10 Scope of the Present
+Work}\label{scope-of-the-present-work}
+
+The present project focuses on the study and development of CMOS-based
+ternary logic for arithmetic computation associated with SRAM. The
+selected logic convention is unbalanced ternary, with nominal voltage
+levels of 0, VDD/2 and VDD. The current stage covers literature study
+and definition of the project\textquotesingle s technical direction.
+Detailed transistor-level implementation, integration and quantitative
+evaluation will be carried out in subsequent stages.
+
+At the present stage, the work is focused on literature study,
+understanding relevant circuit techniques and defining the technical
+scope. Implementation details and measured results will be documented in
+the subsequent chapters after completion.
+\clearpage
+\section{\texorpdfstring{Chapter 2\\
+Literature
+Survey}{Chapter 2 Literature Survey}}\label{chapter-2-literature-survey}
+
+This chapter reviews the books and research papers relevant to the study
+of CMOS ternary logic and SRAM-based Compute-in-Memory. The selected
+books are used to establish the theoretical foundation of
+multiple-valued logic, ternary number representation, logic gates, truth
+tables, algebraic rules and logic-function minimization. The research
+papers are examined in greater detail to understand the circuit
+techniques, memory organizations and computation methods that may inform
+the present project. For each paper, the discussion identifies its
+contribution, the features that may be useful to the project, the
+limitations or boundaries of the reported work, and the possible
+direction in which the present project may extend the study.
+
+\subsection{2.1 Introduction}\label{introduction}
+
+The literature is organized into three main areas. The first area covers
+books on ternary and multiple-valued logic, which provide the concepts
+required to formulate and simplify ternary logic functions. The second
+area covers CMOS ternary arithmetic circuits, which provide examples of
+transistor-level implementations of arithmetic operations. The third
+area covers SRAM-based CIM architectures, including designs that
+implement logic or arithmetic operations through memory bit-cells,
+bit-lines or peripheral circuits [5], [9], [10]. Finally, a paper on ternary XNOR
+computation in a 10T SRAM cell is examined because it provides a direct
+example of ternary computation integrated with CMOS SRAM.
+
+A distinction is maintained between ternary content-addressable memory
+and ternary arithmetic. A ternary CAM uses a third state as a search
+\textquotesingle don\textquotesingle t-care\textquotesingle{} condition;
+this is not the same as representing numerical operands using trits and
+performing ternary addition or multiplication. This distinction is
+important when evaluating the relevance of SRAM-CIM papers to the
+present project.
+
+\subsection{2.2 Books Used for Ternary Logic
+Fundamentals}\label{books-used-for-ternary-logic-fundamentals}
+
+\subsubsection{2.2.1 Multiple-Valued Logic: Concepts and Representations
+--- D. Michael Miller and Mitchell A.
+Thornton}\label{multiple-valued-logic-concepts-and-representations-d.-michael-miller-and-mitchell-a.-thornton}
+
+Miller and Thornton provide a broader treatment of multiple-valued
+logic, including its mathematical foundations, algebraic systems and
+representations. The book surveys applications of MVL in electronic
+design automation and circuit design. It discusses logic systems and
+algebras, representations of multiple-valued functions, logic circuit
+design with MVL signals, and the use of decision diagrams and other data
+structures for representing functions in automated design applications.
+
+\textbf{Use in this project:} This book will be used to strengthen the
+theoretical understanding of multiple-valued logic and to support the
+representation of ternary functions. In particular, it will be consulted
+for MVL terminology, algebraic operations, function representation and
+simplification concepts. It is a theoretical reference rather than a
+source of a specific SRAM or CMOS ternary circuit to be directly
+adopted.
+
+\subsection{2.3 CMOS Ternary Arithmetic
+Circuits}\label{cmos-ternary-arithmetic-circuits}
+
+\subsubsection{2.3.1 CMOS Design of Ternary Arithmetic Devices --- Wu
+Xunwei and F.
+Prosser}\label{cmos-design-of-ternary-arithmetic-devices-wu-xunwei-and-f.-prosser}
+
+Wu and Prosser present CMOS designs for ternary arithmetic devices,
+specifically a ternary adder and a ternary multiplier. The circuits are
+developed using transmission-function theory. An important feature
+discussed in the paper is the use of binary carry signals in the
+arithmetic structure, which allows conventional look-ahead carry
+techniques to be considered. The authors describe the resulting circuits
+in terms of power dissipation, output impedance and implementation
+simplicity.
+
+\textbf{Relevance and features considered:} This paper is relevant
+because it demonstrates that ternary arithmetic can be implemented using
+CMOS circuit structures and provides an early reference for the
+organization of ternary addition and multiplication. We will study its
+adder organization, carry-generation approach and
+transmission-function-based circuit construction. In particular, the
+treatment of carry signals may help when deciding how to structure
+arithmetic stages and how to separate the generation of a ternary sum
+from carry information.
+
+\textbf{Limitations and possible opportunity:} The paper concentrates on
+the arithmetic devices themselves and does not describe an SRAM-based
+compute-in-memory macro or a complete path between binary SRAM data and
+a ternary arithmetic unit. It is also an early design and its reported
+circuit assumptions and technology context may differ from the process
+and design constraints available to us. Our project may build on the
+arithmetic concepts while investigating how ternary computation can be
+connected to SRAM through shared conversion and local computation
+circuitry. Any improvement in speed, power or area must be demonstrated
+by our own simulations rather than inferred from the paper.
+
+\subsubsection{2.3.2 Efficient Ternary Logic Circuits Optimized by
+Ternary Arithmetic Algorithms --- Zhao et
+al.}\label{efficient-ternary-logic-circuits-optimized-by-ternary-arithmetic-algorithms-zhao-et-al.}
+
+This work investigates ternary logic circuits optimized using ternary
+arithmetic algorithms. It discusses ternary adders and multipliers and
+introduces ternary cycling gates and optimized truth-table formulations
+to reduce circuit complexity. The paper also presents ternary
+Wallace-tree multiplier structures. The reported circuit exploration
+uses 180-nm CMOS technology and evaluates circuit characteristics such
+as propagation delay and power-delay product.
+
+\textbf{Relevance and features considered:} The paper is particularly
+relevant to the arithmetic portion of our project. We will study the
+truth-table optimization procedure, the use of ternary cycling gates and
+the organization of the adder and multiplier structures. These ideas may
+help us select a compact set of ternary operations and derive their
+logic functions before implementing them in CMOS. The Wallace-tree
+approach is relevant if multiplication is included in the computational
+unit, although the final operation set has not yet been frozen.
+
+\textbf{Limitations and possible opportunity:} The work focuses on
+optimizing ternary arithmetic circuits, rather than integrating a
+ternary computational unit with an SRAM macro. It therefore does not, by
+itself, address the binary-to-ternary conversion and ternary-to-binary
+conversion overhead that arises when binary data is stored in a
+conventional SRAM. Our project may investigate the complete data path
+around the arithmetic unit, including conversion and local SRAM
+interfacing. This creates an opportunity to evaluate the cost of the
+complete system rather than only the isolated ternary arithmetic block.
+The paper\textquotesingle s measured results will be treated as results
+of its own implementation, not as expected results for ours.
+
+\subsection{2.4 SRAM-Based Compute-in-Memory
+Architectures}\label{sram-based-compute-in-memory-architectures}
+
+\subsubsection{2.4.1 Design Methodology and Trends of SRAM-Based
+Compute-in-Memory Circuits --- Fangyuan Dong, Xin Si and Meng-Fan
+Chang}\label{design-methodology-and-trends-of-sram-based-compute-in-memory-circuits-fangyuan-dong-xin-si-and-meng-fan-chang}
+
+This paper surveys SRAM-based Compute-in-Memory circuits, focusing on
+their computing methodologies and the performance of selected SRAM-CIM
+macros. It explains the memory-wall problem arising from the separation
+of storage and processing in conventional von Neumann systems. The
+authors describe the two broad operating modes of CIM macros: a normal
+memory mode that supports read and write operations, and a computing
+mode in which selected rows or columns are activated to perform
+operations locally.
+
+The survey categorizes SRAM-CIM computation into logic operations and
+multiply-accumulate operations [5], [9]--[12]. It discusses logic functions such as
+XNOR, AND and NOR, and describes MAC approaches implemented in current,
+time and charge domains. In current-domain computation, the currents
+contributed by multiple cells combine on bit-lines and the resulting
+voltage is sensed. Time-domain approaches encode a result in a delay or
+pulse width and require time-to-digital conversion. Charge-domain
+approaches use charge sharing and typically require sensing or
+conversion of the resulting voltage. The paper also compares the
+importance of precision and energy efficiency in evaluating SRAM-CIM
+designs.
+
+\textbf{Relevance and features considered:} We will use this survey to
+understand the different ways computation can be placed in or around an
+SRAM array, the distinction between memory mode and compute mode, and
+the roles of bit-lines, local peripheral circuits and sensing. It will
+help us classify our initial design as a peripheral-circuit-based
+approach rather than an in-bitcell design [5], [9]--[13]. The paper\textquotesingle s
+discussion of current-, time- and charge-domain computation will also
+help us understand alternative integration choices, even though the
+initial project does not currently target analog MAC computation.
+
+\textbf{Limitations and possible opportunity:} As a survey, this paper
+summarizes multiple designs rather than proposing one ternary arithmetic
+circuit that directly matches our intended system. Much of the reviewed
+SRAM-CIM work targets Boolean operations or neural-network MAC
+workloads, which differ from a general ternary arithmetic path. Our
+project may explore a more explicit binary-memory-to-ternary-computation
+interface, including conversion overhead and write-back. The survey also
+highlights that sensing and precision are important in analog CIM; these
+issues will be considered if the implementation uses intermediate
+voltage levels or bit-line computation in a later stage.
+
+\subsection{2.5 Ternary Computation in
+SRAM}\label{ternary-computation-in-sram}
+
+\subsubsection{2.5.1 Low Power Ternary XNOR Using 10T SRAM for In-Memory
+Computing --- Sanghyun Lee and Youngmin
+Kim}\label{low-power-ternary-xnor-using-10t-sram-for-in-memory-computing-sanghyun-lee-and-youngmin-kim}
+
+Lee and Kim propose a 10T SRAM bit-cell for ternary XNOR computation [6].
+The bit-cell consists of six transistors forming the conventional SRAM
+storage element and four additional transistors used for the ternary
+XNOR operation. The paper explains the operation for four possible
+ternary outcomes, including the two distinguishable middle outputs. The
+proposed circuit is compared with an earlier 12T XNOR-SRAM design. The
+authors use a 65-nm CMOS process and Cadence Spectre simulation at VDD =
+0.9 V.
+
+The paper identifies a power issue in the earlier 12T structure
+associated with a strong or weak pull-down path during the generation of
+the zero-valued outputs. The proposed design adjusts the NMOS channel
+length rather than increasing PMOS width to balance device strengths and
+reduce current. The authors report that the average power per bit is
+approximately half that of the compared 12T design under their
+simulation conditions.
+
+An important limitation discussed by the authors is the small voltage
+separation between the two middle output states. The reported output
+levels are approximately 441 mV and 454 mV, giving a separation of about
+13 mV. This indicates that distinguishing the two middle levels may
+require a suitable external sensing circuit and careful noise-margin
+analysis. The authors also identify peripheral-circuit MAC operation,
+ADC integration and deeper array design as future work.
+
+\textbf{Relevance and features considered:} This paper is the closest
+ternary-SRAM reference among the selected sources. We will study how the
+authors use additional MOS transistors to realize a ternary XNOR
+operation and how transistor sizing affects the output levels and
+current consumption. The discussion of middle-level voltage separation
+is especially relevant because our selected unbalanced representation
+uses a nominal intermediate level of VDD/2. Although our initial
+architecture places the ternary computational unit in shared peripheral
+circuitry rather than inside each bit-cell, this paper provides useful
+transistor-level insight into ternary operation and sensing challenges.
+
+\textbf{Limitations and possible opportunity:} The paper implements a
+specific ternary XNOR function in a 10T bit-cell; it does not implement
+a general-purpose ternary arithmetic unit. Its two middle output levels
+are closely spaced, which places demands on sensing accuracy. It also
+leaves deeper array integration and peripheral MAC circuitry for future
+work. Our project may address a different part of this design space by
+investigating shared ternary conversion and arithmetic circuitry
+associated with an SRAM macro. We may also evaluate whether a simpler
+three-level voltage convention and suitable local sensing provide
+adequate separation for our intended operations. This is a potential
+direction, not a result already established by our work.
+
+\subsection{2.6 Comparative Summary and Features Considered for the
+Proposed
+Work}\label{comparative-summary-and-features-considered-for-the-proposed-work}
+
+The reviewed sources contribute different pieces of the overall design
+problem. The books provide the logic foundation. The CMOS arithmetic
+papers provide candidate arithmetic structures and optimization
+techniques. The SRAM-CIM survey provides architectural classification
+and explains the trade-offs of different computing domains. The 10T ternary XNOR paper
+demonstrates a transistor-level ternary function in an SRAM bit-cell and
+exposes the difficulty of sensing closely spaced intermediate output
+levels.
+
+The reviewed sources and the features considered from each of them are
+summarized in Table 2.1.
+
+\phantomsection\label{bm_tab2_1}{}Table 2.1: Comparative summary of the
+reviewed sources
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1806}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2769}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2709}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2716}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Source}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Main contribution}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Scope / limitation}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Feature we may use or investigate}
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Dhande et al. {[}1{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ternary logic fundamentals, gates, arithmetic and synthesis.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Foundational book; not a specific SRAM-CIM implementation.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Trit definitions, gates, truth tables, ternary algebra, maps and
+arithmetic basics.
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Miller \& Thornton {[}2{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MVL concepts, algebras and function representations.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Broad MVL theory rather than a circuit implementation for this project.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Function representation, algebraic foundation and simplification
+concepts.
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Wu \& Prosser {[}3{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+CMOS ternary adder and multiplier using transmission-function theory.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Arithmetic blocks are not integrated with SRAM.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Adder/carry concepts and CMOS ternary arithmetic structures.
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Zhao et al. {[}4{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Optimized ternary adders, cycling gates and Wallace-tree multipliers.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Focuses on arithmetic optimization, not the complete SRAM interface.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Truth-table optimization and arithmetic organization.
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Dong et al. {[}5{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Survey of SRAM-CIM architectures and current/time/charge-domain methods.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Survey; much of the reviewed work targets Boolean or neural MAC
+operations.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+CIM classification, memory/compute modes and peripheral/sensing
+concepts.
+\end{minipage} \\
+\begin{minipage}[b]{\linewidth}\raggedright
+Lee \& Kim {[}6{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+10T SRAM bit-cell implementing ternary XNOR.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Specific XNOR operation; closely spaced middle outputs require sensing;
+deeper array/MAC left for future work.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ternary transistor-level operation, output-level behaviour and sensing
+considerations.
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+
+The proposed work will not copy any single design in its entirety.
+Instead, the initial study will use the books to define and simplify
+ternary logic functions, use the CMOS arithmetic papers to select and
+develop suitable arithmetic blocks, and use the SRAM-CIM literature to
+guide the organization of memory access and local computation circuitry.
+The ternary XNOR paper will be used as a comparison for transistor-level
+ternary implementation and for understanding the challenge of
+maintaining distinguishable voltage levels.
+
+\subsection{2.7 Research Gap and Project
+Motivation}\label{research-gap-and-project-motivation}
+
+The literature indicates that CMOS ternary arithmetic circuits and
+SRAM-based CIM architectures have both been studied, but the reviewed
+works generally emphasize different parts of the overall system. The
+ternary arithmetic papers focus on the logic and circuit realization of
+adders and multipliers. The ternary XNOR SRAM paper integrates
+one specific ternary operation into a bit-cell, but it does not provide
+a general ternary arithmetic datapath.
+
+A practical issue when combining conventional binary SRAM storage with
+ternary computation is the interface between the two representations [3], [4], [7], [8], [15].
+Binary operands must be converted into the selected ternary
+representation before computation, and the result may need to be
+converted back to binary for storage. These conversion blocks add
+circuit area, delay and power, and their overhead must be considered
+when evaluating the complete system. The reviewed ternary XNOR work also
+shows that intermediate output levels can be difficult to distinguish if
+their voltage separation is small. Therefore, reliable representation
+and sensing of the three ternary states are important design
+considerations.
+
+Based on these observations, the project will investigate a CMOS ternary
+arithmetic path associated with an SRAM macro, using unbalanced ternary
+logic with nominal voltage levels 0, VDD/2 and VDD. The initial design
+direction is to use shared binary-to-ternary and ternary-to-binary
+conversion circuitry and a ternary computational unit in the local
+peripheral circuitry of the SRAM macro. This differs from placing a
+ternary operation in every memory bit-cell. The potential contribution
+is to examine the complete binary-memory/ternary-computation interface
+and evaluate its functional correctness and circuit-level cost.
+
+The possible limitations that the project may investigate include
+conversion overhead, the delay of the ternary computational path, area
+overhead of local peripheral circuitry, and the ability to maintain
+distinguishable ternary voltage levels under realistic loading. Whether
+the proposed design improves delay, power or area compared with a
+suitable baseline cannot be concluded from the literature review alone
+and will require circuit-level simulation and measurement.
+
+\clearpage
+\section{\texorpdfstring{Chapter 3\\
+Design}{Chapter 3 Design}}\label{chapter-3-design}
+
+This chapter describes the design direction selected for the project. It
+presents the alternatives considered, explains the choice of the initial
+implementation level and outlines the functional organization of the
+selected design. The discussion is limited to the design decision and
+system-level organization; transistor-level implementation details are
+reserved for Chapter 4.
+
+\subsection{3.1 Design Alternatives}\label{design-alternatives}
+
+Three levels of SRAM-based computation were considered during the
+initial architecture study. The first level performs computation using
+local peripheral circuitry associated with the SRAM macro. The second
+level uses SRAM bit-lines to participate more directly in computation.
+The third level integrates computation transistors into the SRAM
+bit-cell itself. These levels represent increasing degrees of
+integration between storage and computation.
+
+\textbf{Level 1: Peripheral-circuit-based computation.} A conventional
+SRAM array is retained, while the required computation is performed by
+local circuitry associated with the memory macro. Conversion and
+arithmetic blocks may be shared across multiple memory cells or words.
+
+\textbf{Level 2: Bit-line-based computation.} The stored data influences
+bit-line voltage or current during selected memory operations, and
+computation is performed using the bit-line behaviour together with
+sensing and peripheral circuits.
+
+\textbf{Level 3: In-bitcell computation.} Additional transistors are
+incorporated into the SRAM bit-cell so that stored data and input
+operands directly participate in the computation within the cell.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.4cm,
+    box/.style={rectangle, draw=black, thick, align=center, minimum width=3.4cm, minimum height=0.8cm, font=\footnotesize},
+    hl/.style={fill=green!15, font=\footnotesize\bfseries},
+    col/.style={rectangle, draw=black!50, dashed, rounded corners=3pt, inner sep=6pt}
+]
+
+% Level 1
+\node[box, fill=blue!10] (l1_cell) {Standard 6T SRAM Array};
+\node[box, below=of l1_cell] (l1_bl) {Bit-Lines \& Sense Amps};
+\node[box, hl, below=of l1_bl] (l1_per) {Peripheral Ternary Compute};
+\node[col, fit=(l1_cell)(l1_bl)(l1_per), label={[font=\small\bfseries]above:Level 1 (Selected)}] (c1) {};
+
+% Level 2
+\node[box, fill=blue!10, right=1.0cm of l1_cell] (l2_cell) {Standard / Modified Array};
+\node[box, hl, below=of l2_cell] (l2_bl) {Bit-Line Computation};
+\node[box, below=of l2_bl] (l2_per) {Sensing \& Readout};
+\node[col, fit=(l2_cell)(l2_bl)(l2_per), label={[font=\small\bfseries]above:Level 2 (Future)}] (c2) {};
+
+% Level 3
+\node[box, hl, right=1.0cm of l2_cell] (l3_cell) {In-Bitcell Compute (e.g., 10T)};
+\node[box, below=of l3_cell] (l3_bl) {Bit-Lines};
+\node[box, below=of l3_bl] (l3_per) {Readout / ADC};
+\node[col, fit=(l3_cell)(l3_bl)(l3_per), label={[font=\small\bfseries]above:Level 3}] (c3) {};
+
+\end{tikzpicture}
+\caption{Comparison of SRAM-CIM integration levels (shaded blocks indicate primary computation location).}
+\label{fig:cim_levels}
+\end{figure}
+
+\subsection{3.2 Selected Design: Level 1 Peripheral-Circuit-Based
+Computation}\label{selected-design-level-1-peripheral-circuit-based-computation}
+
+For the initial implementation, Level 1 has been selected. In this
+approach, the SRAM array stores binary operands, while the ternary
+conversion and computational blocks are placed in the local peripheral
+circuitry associated with the SRAM macro. The encoder, ternary
+computational unit and decoder are intended to be shared across the
+relevant memory words or data path rather than replicated in every
+storage bit-cell.
+
+The functional data path selected for the initial design is: SRAM read
+of binary operands → shared binary-to-ternary conversion → ternary
+computational unit → shared ternary-to-binary conversion → SRAM
+write-back. The exact word width, number of parallel operands and
+supported operations will be finalized during detailed implementation.
+
+\subsection{3.3 Reason for Selecting Level
+1}\label{reason-for-selecting-level-1}
+
+Level 1 has been selected as the starting point because it offers a
+practical balance between circuit complexity and the degree of
+integration with SRAM. It allows the team to develop and verify the
+SRAM, ternary conversion circuits and ternary computational unit as
+modular blocks before integrating them. This is important at the current
+project stage because the ternary arithmetic circuits and the memory
+interface are both design tasks that require independent verification.
+
+A peripheral-circuit-based implementation also avoids the immediate need
+to redesign the SRAM storage bit-cell. A conventional SRAM cell can
+therefore be retained initially, reducing the number of simultaneous
+design problems involving read stability, write ability, hold stability
+and bit-cell sizing. The shared nature of the conversion and computation
+blocks also avoids placing a complete encoder or arithmetic unit in
+every SRAM cell, which would create substantial area and routing
+overhead.
+
+Level 2 and Level 3 offer closer integration with the memory array and
+may reduce data movement further. However, they require more extensive
+modifications to bit-line operation or the SRAM bit-cell and introduce
+additional challenges related to sensing, read disturbance, noise
+margins and cell stability. These approaches are therefore retained as
+possible future extensions rather than included in the initial
+implementation.
+
+The selection of Level 1 does not imply that it will automatically
+provide lower delay or power than a conventional architecture. The
+encoder, decoder and local computation circuitry introduce their own
+area, delay and power overheads. The complete design must be evaluated
+after implementation.
+
+\subsection{3.4 Selected Ternary
+Representation}\label{selected-ternary-representation}
+
+The project uses unbalanced ternary representation with three nominal
+voltage levels [4], [8], [15]: logic 0 corresponds to 0 V, logic 1 corresponds to
+VDD/2, and logic 2 corresponds to VDD. The intermediate level is
+therefore intended to represent the middle trit value. The actual
+voltage levels, tolerances and sensing requirements will be examined
+during circuit implementation.
+
+\subsection{3.5 Functional Blocks of the Selected
+Design}\label{functional-blocks-of-the-selected-design}
+
+The selected design is organized around the following functional blocks:
+
+\textbf{SRAM array:} stores the binary operands and receives the binary
+result after computation.
+
+\textbf{Read and selection circuitry:} selects the required operand word
+or words from the SRAM array.
+
+\textbf{Binary-to-ternary encoder:} converts selected binary data into
+the adopted unbalanced ternary representation.
+
+\textbf{Ternary computational unit:} performs the selected ternary
+arithmetic or logic operation.
+
+\textbf{Ternary-to-binary decoder:} converts the ternary result into
+binary form suitable for storage.
+
+\textbf{Write-back and control circuitry:} controls the storage of the
+computed result in the appropriate SRAM location.
+
+\subsection{3.6 Design Scope and
+Assumptions}\label{design-scope-and-assumptions}
+
+The initial design is a peripheral-circuit-based SRAM computation
+architecture. The ternary computational unit is not intended to be
+placed inside every SRAM bit-cell. The encoder and decoder are planned
+as shared blocks. The design uses the unbalanced ternary voltage
+convention 0, VDD/2 and VDD. The final operation set, data width, timing
+sequence and detailed circuit topology remain subject to implementation
+and verification.
+
+\clearpage
+\section{\texorpdfstring{Chapter 4\\
+Implementation}{Chapter 4 Implementation}}\label{chapter-4-implementation}
+
+This chapter presents the transistor-level implementation, truth tables, and ternary logic equations of the 16 resistor-based ternary gates designed in \texttt{gpdk180} ($V_{DD} = 1.8\text{ V}$, $L = 180\text{ nm}$). All devices are sized relative to a 2:1 base inverter ($W_n = 400\text{ nm}$, $W_p = 800\text{ nm}$), with series NMOS stacks scaled to $2W_n = 800\text{ nm}$ and series PMOS stacks scaled to $2W_p = 1.6\text{ }\mu\text{m}$.
+
+\subsection{4.1 Ternary Inverters}\label{ch4-inv}
+
+\subsubsection{4.1.1 Standard Ternary Inverter (\texttt{st\_inverter})}\label{ch4-st_inverter}
+\textbf{Sizing:} $W_n = \text{400n}$, $W_p = \text{800n}$, $R = \text{1M / 1M}$.\par\smallskip
+\Needspace{0.42\textheight}
+\textbf{1. Schematic}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.58}{sch}{st_inverter.png}
+\caption{Cadence schematic of \texttt{st\_inverter}.}
+\end{figure}
+
+\Needspace{0.3\textheight}
+\textbf{2. Truth Table}\par\smallskip
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{cccc}
+\toprule
+Input Logic ($A$) & $V_{in}$ (V) & Measured $V_{out}$ (V) & Output Logic ($Y$) \\
+\midrule
+0 & 0.0 & 1.7999 & 2 \\
+1 & 0.9 & 0.8977 & 1 \\
+2 & 1.8 & 0.0000 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{4\baselineskip}
+\textbf{3. Equation}\nopagebreak
+\[ Y = 2 - A, \quad A \in \{0, 1, 2\} \]
+
+\subsubsection{4.1.2 Positive Ternary Inverter (\texttt{pt\_inverter})}\label{ch4-pt_inverter}
+\textbf{Sizing:} $W_n = \text{---}$, $W_p = \text{800n}$, $R = \text{383K}$.\par\smallskip
+\Needspace{0.42\textheight}
+\textbf{1. Schematic}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.58}{sch}{pt_inverter.png}
+\caption{Cadence schematic of \texttt{pt\_inverter}.}
+\end{figure}
+
+\Needspace{0.3\textheight}
+\textbf{2. Truth Table}\par\smallskip
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{cccc}
+\toprule
+Input Logic ($A$) & $V_{in}$ (V) & Measured $V_{out}$ (V) & Output Logic ($Y$) \\
+\midrule
+0 & 0.0 & 1.7852 & 2 \\
+1 & 0.9 & 1.7637 & 2 \\
+2 & 1.8 & 0.0000 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{4\baselineskip}
+\textbf{3. Equation}\nopagebreak
+\[ Y = \begin{cases} 2 & \text{if } A \in \{0, 1\} \\ 0 & \text{if } A = 2 \end{cases} \]
+
+\subsubsection{4.1.3 Negative Ternary Inverter (\texttt{nt\_inverter})}\label{ch4-nt_inverter}
+\textbf{Sizing:} $W_n = \text{400n}$, $W_p = \text{---}$, $R = \text{89.46K}$.\par\smallskip
+\Needspace{0.42\textheight}
+\textbf{1. Schematic}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.58}{sch}{nt_inverter.png}
+\caption{Cadence schematic of \texttt{nt\_inverter}.}
+\end{figure}
+
+\Needspace{0.3\textheight}
+\textbf{2. Truth Table}\par\smallskip
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{cccc}
+\toprule
+Input Logic ($A$) & $V_{in}$ (V) & Measured $V_{out}$ (V) & Output Logic ($Y$) \\
+\midrule
+0 & 0.0 & 1.8000 & 2 \\
+1 & 0.9 & 0.0545 & 0 \\
+2 & 1.8 & 0.0234 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{4\baselineskip}
+\textbf{3. Equation}\nopagebreak
+\[ Y = \begin{cases} 2 & \text{if } A = 0 \\ 0 & \text{if } A \in \{1, 2\} \end{cases} \]
+
+\subsection{4.2 Ternary NAND2 Gates}\label{ch4-nand2}
+
+\subsubsection{4.2.1 Standard Ternary NAND2 (\texttt{st\_nand2})}\label{ch4-st_nand2}
+\textbf{Sizing:} $W_n = \text{800n}$, $W_p = \text{800n}$, $R = \text{1M / 1M}$.\par\smallskip
+\Needspace{0.42\textheight}
+\textbf{1. Schematic}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.58}{sch}{st_nand2.png}
+\caption{Cadence schematic of \texttt{st\_nand2}.}
+\end{figure}
+
+\Needspace{0.3\textheight}
+\textbf{2. Truth Table}\par\smallskip
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{cccccc}
+\toprule
+Logic $A$ & Logic $B$ & $V_{in1}$ (V) & $V_{in2}$ (V) & Measured $V_{out}$ (V) & Output Logic ($Y$) \\
+\midrule
+0 & 0 & 0.0 & 0.0 & 1.8000 & 2 \\
+0 & 1 & 0.0 & 0.9 & 1.8000 & 2 \\
+0 & 2 & 0.0 & 1.8 & 1.8000 & 2 \\
+1 & 0 & 0.9 & 0.0 & 1.7977 & 2 \\
+1 & 1 & 0.9 & 0.9 & 0.8996 & 1 \\
+1 & 2 & 0.9 & 1.8 & 0.8975 & 1 \\
+2 & 0 & 1.8 & 0.0 & 1.7972 & 2 \\
+2 & 1 & 1.8 & 0.9 & 0.8975 & 1 \\
+2 & 2 & 1.8 & 1.8 & 0.0004 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{4\baselineskip}
+\textbf{3. Equation}\nopagebreak
+\[ Y = 2 - \min(A, B), \quad A, B \in \{0, 1, 2\} \]
+
+\subsubsection{4.2.2 Positive Ternary NAND2 (\texttt{pt\_nand2})}\label{ch4-pt_nand2}
+\textbf{Sizing:} $W_n = \text{---}$, $W_p = \text{800n}$, $R = \text{383K}$.\par\smallskip
+\Needspace{0.42\textheight}
+\textbf{1. Schematic}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.58}{sch}{pt_nand2.png}
+\caption{Cadence schematic of \texttt{pt\_nand2}.}
+\end{figure}
+
+\Needspace{0.3\textheight}
+\textbf{2. Truth Table}\par\smallskip
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{cccccc}
+\toprule
+Logic $A$ & Logic $B$ & $V_{in1}$ (V) & $V_{in2}$ (V) & Measured $V_{out}$ (V) & Output Logic ($Y$) \\
+\midrule
+0 & 0 & 0.0 & 0.0 & 1.7926 & 2 \\
+0 & 1 & 0.0 & 0.9 & 1.7896 & 2 \\
+0 & 2 & 0.0 & 1.8 & 1.7852 & 2 \\
+1 & 0 & 0.9 & 0.0 & 1.7896 & 2 \\
+1 & 1 & 0.9 & 0.9 & 1.7821 & 2 \\
+1 & 2 & 0.9 & 1.8 & 1.7637 & 2 \\
+2 & 0 & 1.8 & 0.0 & 1.7852 & 2 \\
+2 & 1 & 1.8 & 0.9 & 1.7637 & 2 \\
+2 & 2 & 1.8 & 1.8 & 0.0000 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{4\baselineskip}
+\textbf{3. Equation}\nopagebreak
+\[ Y = \mathrm{PTI}(\min(A, B)) = \begin{cases} 0 & \text{if } A = 2 \land B = 2 \\ 2 & \text{otherwise} \end{cases} \]
+
+\subsubsection{4.2.3 Negative Ternary NAND2 (\texttt{nt\_nand2})}\label{ch4-nt_nand2}
+\textbf{Sizing:} $W_n = \text{800n}$, $W_p = \text{---}$, $R = \text{89.46K}$.\par\smallskip
+\Needspace{0.42\textheight}
+\textbf{1. Schematic}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.58}{sch}{nt_nand2.png}
+\caption{Cadence schematic of \texttt{nt\_nand2}.}
+\end{figure}
+
+\Needspace{0.3\textheight}
+\textbf{2. Truth Table}\par\smallskip
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{cccccc}
+\toprule
+Logic $A$ & Logic $B$ & $V_{in1}$ (V) & $V_{in2}$ (V) & Measured $V_{out}$ (V) & Output Logic ($Y$) \\
+\midrule
+0 & 0 & 0.0 & 0.0 & 1.8000 & 2 \\
+0 & 1 & 0.0 & 0.9 & 1.8000 & 2 \\
+0 & 2 & 0.0 & 1.8 & 1.8000 & 2 \\
+1 & 0 & 0.9 & 0.0 & 1.7998 & 2 \\
+1 & 1 & 0.9 & 0.9 & 0.0621 & 0 \\
+1 & 2 & 0.9 & 1.8 & 0.0437 & 0 \\
+2 & 0 & 1.8 & 0.0 & 1.7998 & 2 \\
+2 & 1 & 1.8 & 0.9 & 0.0427 & 0 \\
+2 & 2 & 1.8 & 1.8 & 0.0257 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{4\baselineskip}
+\textbf{3. Equation}\nopagebreak
+\[ Y = \mathrm{NTI}(\min(A, B)) = \begin{cases} 2 & \text{if } A = 0 \lor B = 0 \\ 0 & \text{otherwise} \end{cases} \]
+
+\subsection{4.3 Ternary NOR2 Gates}\label{ch4-nor2}
+
+\subsubsection{4.3.1 Standard Ternary NOR2 (\texttt{st\_nor2})}\label{ch4-st_nor2}
+\textbf{Sizing:} $W_n = \text{400n}$, $W_p = \text{1.6u}$, $R = \text{1M / 1M}$.\par\smallskip
+\Needspace{0.42\textheight}
+\textbf{1. Schematic}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.58}{sch}{st_nor2.png}
+\caption{Cadence schematic of \texttt{st\_nor2}.}
+\end{figure}
+
+\Needspace{0.3\textheight}
+\textbf{2. Truth Table}\par\smallskip
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{cccccc}
+\toprule
+Logic $A$ & Logic $B$ & $V_{in1}$ (V) & $V_{in2}$ (V) & Measured $V_{out}$ (V) & Output Logic ($Y$) \\
+\midrule
+0 & 0 & 0.0 & 0.0 & 1.7999 & 2 \\
+0 & 1 & 0.0 & 0.9 & 0.8986 & 1 \\
+0 & 2 & 0.0 & 1.8 & 0.0001 & 0 \\
+1 & 0 & 0.9 & 0.0 & 0.8986 & 1 \\
+1 & 1 & 0.9 & 0.9 & 0.8970 & 1 \\
+1 & 2 & 0.9 & 1.8 & 0.0001 & 0 \\
+2 & 0 & 1.8 & 0.0 & 0.0061 & 0 \\
+2 & 1 & 1.8 & 0.9 & 0.0000 & 0 \\
+2 & 2 & 1.8 & 1.8 & 0.0000 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{4\baselineskip}
+\textbf{3. Equation}\nopagebreak
+\[ Y = 2 - \max(A, B), \quad A, B \in \{0, 1, 2\} \]
+
+\subsubsection{4.3.2 Positive Ternary NOR2 (\texttt{pt\_nor2})}\label{ch4-pt_nor2}
+\textbf{Sizing:} $W_n = \text{---}$, $W_p = \text{1.6u}$, $R = \text{383K}$.\par\smallskip
+\Needspace{0.42\textheight}
+\textbf{1. Schematic}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.58}{sch}{pt_nor2.png}
+\caption{Cadence schematic of \texttt{pt\_nor2}.}
+\end{figure}
+
+\Needspace{0.3\textheight}
+\textbf{2. Truth Table}\par\smallskip
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{cccccc}
+\toprule
+Logic $A$ & Logic $B$ & $V_{in1}$ (V) & $V_{in2}$ (V) & Measured $V_{out}$ (V) & Output Logic ($Y$) \\
+\midrule
+0 & 0 & 0.0 & 0.0 & 1.7850 & 2 \\
+0 & 1 & 0.0 & 0.9 & 1.7736 & 2 \\
+0 & 2 & 0.0 & 1.8 & 0.0000 & 0 \\
+1 & 0 & 0.9 & 0.0 & 1.7740 & 2 \\
+1 & 1 & 0.9 & 0.9 & 1.7620 & 2 \\
+1 & 2 & 0.9 & 1.8 & 0.0000 & 0 \\
+2 & 0 & 1.8 & 0.0 & 0.0014 & 0 \\
+2 & 1 & 1.8 & 0.9 & 0.0000 & 0 \\
+2 & 2 & 1.8 & 1.8 & 0.0000 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{4\baselineskip}
+\textbf{3. Equation}\nopagebreak
+\[ Y = \mathrm{PTI}(\max(A, B)) = \begin{cases} 2 & \text{if } A \le 1 \land B \le 1 \\ 0 & \text{otherwise} \end{cases} \]
+
+\subsubsection{4.3.3 Negative Ternary NOR2 (\texttt{nt\_nor2})}\label{ch4-nt_nor2}
+\textbf{Sizing:} $W_n = \text{400n}$, $W_p = \text{---}$, $R = \text{89.46K}$.\par\smallskip
+\Needspace{0.42\textheight}
+\textbf{1. Schematic}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.58}{sch}{nt_nor2.png}
+\caption{Cadence schematic of \texttt{nt\_nor2}.}
+\end{figure}
+
+\Needspace{0.3\textheight}
+\textbf{2. Truth Table}\par\smallskip
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{cccccc}
+\toprule
+Logic $A$ & Logic $B$ & $V_{in1}$ (V) & $V_{in2}$ (V) & Measured $V_{out}$ (V) & Output Logic ($Y$) \\
+\midrule
+0 & 0 & 0.0 & 0.0 & 1.8000 & 2 \\
+0 & 1 & 0.0 & 0.9 & 0.0545 & 0 \\
+0 & 2 & 0.0 & 1.8 & 0.0234 & 0 \\
+1 & 0 & 0.9 & 0.0 & 0.0545 & 0 \\
+1 & 1 & 0.9 & 0.9 & 0.0256 & 0 \\
+1 & 2 & 0.9 & 1.8 & 0.0159 & 0 \\
+2 & 0 & 1.8 & 0.0 & 0.0234 & 0 \\
+2 & 1 & 1.8 & 0.9 & 0.0159 & 0 \\
+2 & 2 & 1.8 & 1.8 & 0.0116 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{4\baselineskip}
+\textbf{3. Equation}\nopagebreak
+\[ Y = \mathrm{NTI}(\max(A, B)) = \begin{cases} 2 & \text{if } A = 0 \land B = 0 \\ 0 & \text{otherwise} \end{cases} \]
+
+\subsection{4.4 Ternary OR2 Gates}\label{ch4-or2}
+
+\subsubsection{4.4.1 Standard Ternary OR2 (\texttt{st\_or2})}\label{ch4-st_or2}
+\textbf{Sizing:} $W_n = \text{400n}$, $W_p = \text{800n/1.6u}$, $R = \text{1M / 1M}$.\par\smallskip
+\Needspace{0.42\textheight}
+\textbf{1. Schematic}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.58}{sch}{st_or2.png}
+\caption{Cadence schematic of \texttt{st\_or2}.}
+\end{figure}
+
+\Needspace{0.3\textheight}
+\textbf{2. Truth Table}\par\smallskip
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{cccccc}
+\toprule
+Logic $A$ & Logic $B$ & $V_{in1}$ (V) & $V_{in2}$ (V) & Measured $V_{out}$ (V) & Output Logic ($Y$) \\
+\midrule
+0 & 0 & 0.0 & 0.0 & 0.0000 & 0 \\
+0 & 1 & 0.0 & 0.9 & 0.8977 & 1 \\
+0 & 2 & 0.0 & 1.8 & 1.7999 & 2 \\
+1 & 0 & 0.9 & 0.0 & 0.8977 & 1 \\
+1 & 1 & 0.9 & 0.9 & 0.8977 & 1 \\
+1 & 2 & 0.9 & 1.8 & 1.7999 & 2 \\
+2 & 0 & 1.8 & 0.0 & 1.7999 & 2 \\
+2 & 1 & 1.8 & 0.9 & 1.7999 & 2 \\
+2 & 2 & 1.8 & 1.8 & 1.7999 & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{4\baselineskip}
+\textbf{3. Equation}\nopagebreak
+\[ Y = \max(A, B) = \mathrm{STI}(\mathrm{ST\text{-}NOR2}(A, B)) \]
+
+\subsubsection{4.4.2 Positive Ternary OR2 (\texttt{pt\_or2})}\label{ch4-pt_or2}
+\textbf{Sizing:} $W_n = \text{400n}$, $W_p = \text{800n}$, $R = \text{89.46K / 1M}$.\par\smallskip
+\Needspace{0.42\textheight}
+\textbf{1. Schematic}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.58}{sch}{pt_or2.png}
+\caption{Cadence schematic of \texttt{pt\_or2}.}
+\end{figure}
+
+\Needspace{0.3\textheight}
+\textbf{2. Truth Table}\par\smallskip
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{cccccc}
+\toprule
+Logic $A$ & Logic $B$ & $V_{in1}$ (V) & $V_{in2}$ (V) & Measured $V_{out}$ (V) & Output Logic ($Y$) \\
+\midrule
+0 & 0 & 0.0 & 0.0 & 0.0000 & 0 \\
+0 & 1 & 0.0 & 0.9 & 1.7998 & 2 \\
+0 & 2 & 0.0 & 1.8 & 1.7999 & 2 \\
+1 & 0 & 0.9 & 0.0 & 1.7998 & 2 \\
+1 & 1 & 0.9 & 0.9 & 1.7999 & 2 \\
+1 & 2 & 0.9 & 1.8 & 1.7999 & 2 \\
+2 & 0 & 1.8 & 0.0 & 1.7999 & 2 \\
+2 & 1 & 1.8 & 0.9 & 1.7999 & 2 \\
+2 & 2 & 1.8 & 1.8 & 1.7999 & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{4\baselineskip}
+\textbf{3. Equation}\nopagebreak
+\[ Y = \mathrm{STI}(\mathrm{NT\text{-}NOR2}(A, B)) = \begin{cases} 0 & \text{if } A = 0 \land B = 0 \\ 2 & \text{otherwise} \end{cases} \]
+
+\subsubsection{4.4.3 Negative Ternary OR2 (\texttt{nt\_or2})}\label{ch4-nt_or2}
+\textbf{Sizing:} $W_n = \text{400n}$, $W_p = \text{800n/1.6u}$, $R = \text{383K / 1M}$.\par\smallskip
+\Needspace{0.42\textheight}
+\textbf{1. Schematic}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.58}{sch}{nt_or2.png}
+\caption{Cadence schematic of \texttt{nt\_or2}.}
+\end{figure}
+
+\Needspace{0.3\textheight}
+\textbf{2. Truth Table}\par\smallskip
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{cccccc}
+\toprule
+Logic $A$ & Logic $B$ & $V_{in1}$ (V) & $V_{in2}$ (V) & Measured $V_{out}$ (V) & Output Logic ($Y$) \\
+\midrule
+0 & 0 & 0.0 & 0.0 & 0.0000 & 0 \\
+0 & 1 & 0.0 & 0.9 & 0.0000 & 0 \\
+0 & 2 & 0.0 & 1.8 & 1.7999 & 2 \\
+1 & 0 & 0.9 & 0.0 & 0.0000 & 0 \\
+1 & 1 & 0.9 & 0.9 & 0.0000 & 0 \\
+1 & 2 & 0.9 & 1.8 & 1.7999 & 2 \\
+2 & 0 & 1.8 & 0.0 & 1.7999 & 2 \\
+2 & 1 & 1.8 & 0.9 & 1.8000 & 2 \\
+2 & 2 & 1.8 & 1.8 & 1.8000 & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{4\baselineskip}
+\textbf{3. Equation}\nopagebreak
+\[ Y = \mathrm{STI}(\mathrm{PT\text{-}NOR2}(A, B)) = \begin{cases} 2 & \text{if } A = 2 \lor B = 2 \\ 0 & \text{otherwise} \end{cases} \]
+
+\subsection{4.5 Ternary AND2 Gates}\label{ch4-and2}
+
+\subsubsection{4.5.1 Standard Ternary AND2 (\texttt{st\_and2})}\label{ch4-st_and2}
+\textbf{Sizing:} $W_n = \text{400n/800n}$, $W_p = \text{800n}$, $R = \text{1M / 1M}$.\par\smallskip
+\Needspace{0.42\textheight}
+\textbf{1. Schematic}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.58}{sch}{st_and2.png}
+\caption{Cadence schematic of \texttt{st\_and2}.}
+\end{figure}
+
+\Needspace{0.3\textheight}
+\textbf{2. Truth Table}\par\smallskip
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{cccccc}
+\toprule
+Logic $A$ & Logic $B$ & $V_{in1}$ (V) & $V_{in2}$ (V) & Measured $V_{out}$ (V) & Output Logic ($Y$) \\
+\midrule
+0 & 0 & 0.0 & 0.0 & 0.0000 & 0 \\
+0 & 1 & 0.0 & 0.9 & 0.0000 & 0 \\
+0 & 2 & 0.0 & 1.8 & 0.0000 & 0 \\
+1 & 0 & 0.9 & 0.0 & 0.0000 & 0 \\
+1 & 1 & 0.9 & 0.9 & 0.8977 & 1 \\
+1 & 2 & 0.9 & 1.8 & 0.8977 & 1 \\
+2 & 0 & 1.8 & 0.0 & 0.0001 & 0 \\
+2 & 1 & 1.8 & 0.9 & 0.8977 & 1 \\
+2 & 2 & 1.8 & 1.8 & 1.7999 & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{4\baselineskip}
+\textbf{3. Equation}\nopagebreak
+\[ Y = \min(A, B) = \mathrm{STI}(\mathrm{ST\text{-}NAND2}(A, B)) \]
+
+\subsubsection{4.5.2 Positive Ternary AND2 (\texttt{pt\_and2})}\label{ch4-pt_and2}
+\textbf{Sizing:} $W_n = \text{400n/800n}$, $W_p = \text{800n}$, $R = \text{89.46K / 1M}$.\par\smallskip
+\Needspace{0.42\textheight}
+\textbf{1. Schematic}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.58}{sch}{pt_and2.png}
+\caption{Cadence schematic of \texttt{pt\_and2}.}
+\end{figure}
+
+\Needspace{0.3\textheight}
+\textbf{2. Truth Table}\par\smallskip
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{cccccc}
+\toprule
+Logic $A$ & Logic $B$ & $V_{in1}$ (V) & $V_{in2}$ (V) & Measured $V_{out}$ (V) & Output Logic ($Y$) \\
+\midrule
+0 & 0 & 0.0 & 0.0 & 0.0000 & 0 \\
+0 & 1 & 0.0 & 0.9 & 0.0000 & 0 \\
+0 & 2 & 0.0 & 1.8 & 0.0000 & 0 \\
+1 & 0 & 0.9 & 0.0 & 0.0000 & 0 \\
+1 & 1 & 0.9 & 0.9 & 1.7997 & 2 \\
+1 & 2 & 0.9 & 1.8 & 1.7998 & 2 \\
+2 & 0 & 1.8 & 0.0 & 0.0000 & 0 \\
+2 & 1 & 1.8 & 0.9 & 1.7998 & 2 \\
+2 & 2 & 1.8 & 1.8 & 1.7999 & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{4\baselineskip}
+\textbf{3. Equation}\nopagebreak
+\[ Y = \mathrm{STI}(\mathrm{NT\text{-}NAND2}(A, B)) = \begin{cases} 0 & \text{if } A = 0 \lor B = 0 \\ 2 & \text{otherwise} \end{cases} \]
+
+\subsubsection{4.5.3 Negative Ternary AND2 (\texttt{nt\_and2})}\label{ch4-nt_and2}
+\textbf{Sizing:} $W_n = \text{400n}$, $W_p = \text{800n}$, $R = \text{383K / 1M}$.\par\smallskip
+\Needspace{0.42\textheight}
+\textbf{1. Schematic}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.58}{sch}{nt_and2.png}
+\caption{Cadence schematic of \texttt{nt\_and2}.}
+\end{figure}
+
+\Needspace{0.3\textheight}
+\textbf{2. Truth Table}\par\smallskip
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{cccccc}
+\toprule
+Logic $A$ & Logic $B$ & $V_{in1}$ (V) & $V_{in2}$ (V) & Measured $V_{out}$ (V) & Output Logic ($Y$) \\
+\midrule
+0 & 0 & 0.0 & 0.0 & 0.0000 & 0 \\
+0 & 1 & 0.0 & 0.9 & 0.0000 & 0 \\
+0 & 2 & 0.0 & 1.8 & 0.0000 & 0 \\
+1 & 0 & 0.9 & 0.0 & 0.0000 & 0 \\
+1 & 1 & 0.9 & 0.9 & 0.0000 & 0 \\
+1 & 2 & 0.9 & 1.8 & 0.0000 & 0 \\
+2 & 0 & 1.8 & 0.0 & 0.0000 & 0 \\
+2 & 1 & 1.8 & 0.9 & 0.0000 & 0 \\
+2 & 2 & 1.8 & 1.8 & 1.7999 & 2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{4\baselineskip}
+\textbf{3. Equation}\nopagebreak
+\[ Y = \mathrm{STI}(\mathrm{PT\text{-}NAND2}(A, B)) = \begin{cases} 2 & \text{if } A = 2 \land B = 2 \\ 0 & \text{otherwise} \end{cases} \]
+
+\subsection{4.6 Standard Ternary XOR2 (\texttt{st\_xor2})}\label{ch4-xor2}
+\textbf{Sizing:} $W_n = \text{400n/800n}$, $W_p = \text{800n}$, $R = \text{1M / 1M}$.\par\smallskip
+\Needspace{0.42\textheight}
+\textbf{1. Schematic}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.58}{sch}{st_xor2.png}
+\caption{Cadence schematic of \texttt{st\_xor2}.}
+\end{figure}
+
+\Needspace{0.3\textheight}
+\textbf{2. Truth Table}\par\smallskip
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{cccccc}
+\toprule
+Logic $A$ & Logic $B$ & $V_{in1}$ (V) & $V_{in2}$ (V) & Measured $V_{out}$ (V) & Output Logic ($Y$) \\
+\midrule
+0 & 0 & 0.0 & 0.0 & 0.0000 & 0 \\
+0 & 1 & 0.0 & 0.9 & 0.8976 & 1 \\
+0 & 2 & 0.0 & 1.8 & 1.7974 & 2 \\
+1 & 0 & 0.9 & 0.0 & 0.8975 & 1 \\
+1 & 1 & 0.9 & 0.9 & 0.8996 & 1 \\
+1 & 2 & 0.9 & 1.8 & 0.8975 & 1 \\
+2 & 0 & 1.8 & 0.0 & 1.7996 & 2 \\
+2 & 1 & 1.8 & 0.9 & 0.8975 & 1 \\
+2 & 2 & 1.8 & 1.8 & 0.0080 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{4\baselineskip}
+\textbf{3. Equation}\nopagebreak
+\[ \begin{aligned} Y &= \max\big(\min(A, 2-B),\, \min(2-A, B)\big) \\ &= \mathrm{ST\text{-}NAND2}\big(\mathrm{ST\text{-}NAND2}(A, \bar{B}),\, \mathrm{ST\text{-}NAND2}(\bar{A}, B)\big) \end{aligned} \]
+
+\clearpage
+\section{\texorpdfstring{Chapter 5\\
+Simulation Results: Waveforms and Delays}{Chapter 5 Simulation Results: Waveforms and Delays}}\label{chapter-5-simulation-results}
+
+This chapter presents the Cadence Spectre (\texttt{gpdk180}, $V_{DD} = 1.8\text{ V}$, $T = 27\,^\circ\text{C}$, \texttt{stat} corner) simulation waveforms, unity-gain DC noise margins (for inverters), and 50\%-crossing propagation delays for all implemented gates.
+
+\subsection{5.1 Ternary Inverters}\label{ch5-inv}
+
+\subsubsection{5.1.1 Standard Ternary Inverter (\texttt{st\_inverter})}\label{ch5-st_inverter}
+\Needspace{0.42\textheight}
+\textbf{1. Waveform (DC VTC)}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.74}{wav}{st_inverter_dc.png}
+\caption{DC Voltage Transfer Characteristic (\texttt{vin} and \texttt{vout}) of \texttt{st\_inverter}.}
+\end{figure}
+
+\Needspace{0.42\textheight}
+\textbf{1. Waveform (Transient)}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.74}{wav}{st_inverter_tran.png}
+\caption{Transient waveform of \texttt{st\_inverter} (one signal per row).}
+\end{figure}
+
+\Needspace{5\baselineskip}
+\textbf{2. Noise Margins}\par\smallskip
+
+From the unity-gain ($|\mathrm{d}V_{out}/\mathrm{d}V_{in}| = 1$) points of the 3-level DC VTC ($V_{IL1}=0.252\text{ V}$, $V_{IH1}=0.432\text{ V}$, $V_{IL2}=1.260\text{ V}$, $V_{IH2}=1.440\text{ V}$, $V_{OL0}=0.081\text{ V}$, $V_{OL1}=0.940\text{ V}$, $V_{OH1}=0.877\text{ V}$, $V_{OH2}=1.747\text{ V}$): $NM_L = 0.171\text{ V}$, $NM_{ML} = 0.320\text{ V}$, $NM_{MH} = 0.445\text{ V}$, $NM_H = 0.307\text{ V}$ ($NM_{\min} = 0.171\text{ V}$).
+
+\Needspace{5\baselineskip}
+\textbf{3. Delays}\par\smallskip
+
+Measured 50\%-crossing propagation delays: $t_{PLH,\max} = 1.582\text{ ns}$, $t_{PHL,\max} = 2.877\text{ ns}$, $t_{pd,\mathrm{avg}} = 1.223\text{ ns}$.
+
+\subsubsection{5.1.2 Positive Ternary Inverter (\texttt{pt\_inverter})}\label{ch5-pt_inverter}
+\Needspace{0.42\textheight}
+\textbf{1. Waveform (DC VTC)}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.74}{wav}{pt_inverter_dc.png}
+\caption{DC Voltage Transfer Characteristic (\texttt{vin} and \texttt{vout}) of \texttt{pt\_inverter}.}
+\end{figure}
+
+\Needspace{0.42\textheight}
+\textbf{1. Waveform (Transient)}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.74}{wav}{pt_inverter_tran.png}
+\caption{Transient waveform of \texttt{pt\_inverter} (one signal per row).}
+\end{figure}
+
+\Needspace{5\baselineskip}
+\textbf{2. Noise Margins}\par\smallskip
+
+From the unity-gain ($|\mathrm{d}V_{out}/\mathrm{d}V_{in}| = 1$) points ($V_{IL}=1.152\text{ V}$, $V_{IH}=1.404\text{ V}$, $V_{OL}=0.070\text{ V}$, $V_{OH}=1.679\text{ V}$): $NM_L = 1.082\text{ V}$, $NM_H = 0.275\text{ V}$ ($NM_{\min} = 0.275\text{ V}$).
+
+\Needspace{5\baselineskip}
+\textbf{3. Delays}\par\smallskip
+
+Measured 50\%-crossing propagation delays: $t_{PLH,\max} = 0.320\text{ ns}$, $t_{PHL,\max} = 0.425\text{ ns}$, $t_{pd,\mathrm{avg}} = 0.372\text{ ns}$.
+
+\subsubsection{5.1.3 Negative Ternary Inverter (\texttt{nt\_inverter})}\label{ch5-nt_inverter}
+\Needspace{0.42\textheight}
+\textbf{1. Waveform (DC VTC)}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.74}{wav}{nt_inverter_dc.png}
+\caption{DC Voltage Transfer Characteristic (\texttt{vin} and \texttt{vout}) of \texttt{nt\_inverter}.}
+\end{figure}
+
+\Needspace{0.42\textheight}
+\textbf{1. Waveform (Transient)}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.74}{wav}{nt_inverter_tran.png}
+\caption{Transient waveform of \texttt{nt\_inverter} (one signal per row).}
+\end{figure}
+
+\Needspace{5\baselineskip}
+\textbf{2. Noise Margins}\par\smallskip
+
+From the unity-gain ($|\mathrm{d}V_{out}/\mathrm{d}V_{in}| = 1$) points ($V_{IL}=0.360\text{ V}$, $V_{IH}=0.684\text{ V}$, $V_{OL}=0.153\text{ V}$, $V_{OH}=1.747\text{ V}$): $NM_L = 0.207\text{ V}$, $NM_H = 1.063\text{ V}$ ($NM_{\min} = 0.207\text{ V}$).
+
+\Needspace{5\baselineskip}
+\textbf{3. Delays}\par\smallskip
+
+Measured 50\%-crossing propagation delays: $t_{PLH,\max} = 0.000\text{ ns}$, $t_{PHL,\max} = 0.177\text{ ns}$, $t_{pd,\mathrm{avg}} = 0.063\text{ ns}$.
+
+\subsubsection*{Summary of Inverter Propagation Delays}
+\begin{table}[H]
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccccccc}
+\toprule
+Inverter & $W_n$ & $W_p$ & $R$ & Max $t_{PLH}$ (ns) & Max $t_{PHL}$ (ns) & Avg $t_{pd}$ (ns) \\
+\midrule
+\texttt{st\_inverter} & 400n & 800n & 1M / 1M & 1.582 & 2.877 & 1.223 \\
+\texttt{pt\_inverter} & --- & 800n & 383K & 0.320 & 0.425 & 0.372 \\
+\texttt{nt\_inverter} & 400n & --- & 89.46K & 0.000 & 0.177 & 0.063 \\
+\bottomrule
+\end{tabular}
+\caption{Propagation delay comparison across all three ternary inverters.}
+\label{tab-inv-delays}
+\end{table}
+\subsection{5.2 Ternary NAND2 Gates}\label{ch5-nand2}
+
+\subsubsection{5.2.1 Standard Ternary NAND2 (\texttt{st\_nand2})}\label{ch5-st_nand2}
+\Needspace{0.42\textheight}
+\textbf{1. Waveform}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.76}{wav}{st_nand2.png}
+\caption{9-state transient waveform of \texttt{st\_nand2} (one signal per row).}
+\end{figure}
+
+\Needspace{5\baselineskip}
+\textbf{2. Delays}\par\smallskip
+
+Measured 50\%-crossing propagation delays: $t_{PLH,\max} = 8.973\text{ ns}$, $t_{PHL,\max} = 5.632\text{ ns}$, $t_{pd,\mathrm{avg}} = 3.777\text{ ns}$.
+
+\subsubsection{5.2.2 Positive Ternary NAND2 (\texttt{pt\_nand2})}\label{ch5-pt_nand2}
+\Needspace{0.42\textheight}
+\textbf{1. Waveform}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.76}{wav}{pt_nand2.png}
+\caption{9-state transient waveform of \texttt{pt\_nand2} (one signal per row).}
+\end{figure}
+
+\Needspace{5\baselineskip}
+\textbf{2. Delays}\par\smallskip
+
+Measured 50\%-crossing propagation delays: $t_{PLH,\max} = 0.000\text{ ns}$, $t_{PHL,\max} = 0.934\text{ ns}$, $t_{pd,\mathrm{avg}} = 0.934\text{ ns}$.
+
+\subsubsection{5.2.3 Negative Ternary NAND2 (\texttt{nt\_nand2})}\label{ch5-nt_nand2}
+\Needspace{0.42\textheight}
+\textbf{1. Waveform}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.76}{wav}{nt_nand2.png}
+\caption{9-state transient waveform of \texttt{nt\_nand2} (one signal per row).}
+\end{figure}
+
+\Needspace{5\baselineskip}
+\textbf{2. Delays}\par\smallskip
+
+Measured 50\%-crossing propagation delays: $t_{PLH,\max} = 0.547\text{ ns}$, $t_{PHL,\max} = 0.277\text{ ns}$, $t_{pd,\mathrm{avg}} = 0.360\text{ ns}$.
+
+\subsection{5.3 Ternary NOR2 Gates}\label{ch5-nor2}
+
+\subsubsection{5.3.1 Standard Ternary NOR2 (\texttt{st\_nor2})}\label{ch5-st_nor2}
+\Needspace{0.42\textheight}
+\textbf{1. Waveform}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.76}{wav}{st_nor2.png}
+\caption{9-state transient waveform of \texttt{st\_nor2} (one signal per row).}
+\end{figure}
+
+\Needspace{5\baselineskip}
+\textbf{2. Delays}\par\smallskip
+
+Measured 50\%-crossing propagation delays: $t_{PLH,\max} = 0.000\text{ ns}$, $t_{PHL,\max} = 5.230\text{ ns}$, $t_{pd,\mathrm{avg}} = 2.651\text{ ns}$.
+
+\subsubsection{5.3.2 Positive Ternary NOR2 (\texttt{pt\_nor2})}\label{ch5-pt_nor2}
+\Needspace{0.42\textheight}
+\textbf{1. Waveform}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.76}{wav}{pt_nor2.png}
+\caption{9-state transient waveform of \texttt{pt\_nor2} (one signal per row).}
+\end{figure}
+
+\Needspace{5\baselineskip}
+\textbf{2. Delays}\par\smallskip
+
+Measured 50\%-crossing propagation delays: $t_{PLH,\max} = 0.000\text{ ns}$, $t_{PHL,\max} = 0.897\text{ ns}$, $t_{pd,\mathrm{avg}} = 0.592\text{ ns}$.
+
+\subsubsection{5.3.3 Negative Ternary NOR2 (\texttt{nt\_nor2})}\label{ch5-nt_nor2}
+\Needspace{0.42\textheight}
+\textbf{1. Waveform}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.76}{wav}{nt_nor2.png}
+\caption{9-state transient waveform of \texttt{nt\_nor2} (one signal per row).}
+\end{figure}
+
+\Needspace{5\baselineskip}
+\textbf{2. Delays}\par\smallskip
+
+Measured 50\%-crossing propagation delays: $t_{PLH,\max} = 0.000\text{ ns}$, $t_{PHL,\max} = 0.218\text{ ns}$, $t_{pd,\mathrm{avg}} = 0.218\text{ ns}$.
+
+\subsection{5.4 Ternary OR2 Gates}\label{ch5-or2}
+
+\subsubsection{5.4.1 Standard Ternary OR2 (\texttt{st\_or2})}\label{ch5-st_or2}
+\Needspace{0.42\textheight}
+\textbf{1. Waveform}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.76}{wav}{st_or2.png}
+\caption{9-state transient waveform of \texttt{st\_or2} (one signal per row).}
+\end{figure}
+
+\Needspace{5\baselineskip}
+\textbf{2. Delays}\par\smallskip
+
+Measured 50\%-crossing propagation delays: $t_{PLH,\max} = 10.434\text{ ns}$, $t_{PHL,\max} = 0.941\text{ ns}$, $t_{pd,\mathrm{avg}} = 5.819\text{ ns}$.
+
+\subsubsection{5.4.2 Positive Ternary OR2 (\texttt{pt\_or2})}\label{ch5-pt_or2}
+\Needspace{0.42\textheight}
+\textbf{1. Waveform}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.76}{wav}{pt_or2.png}
+\caption{9-state transient waveform of \texttt{pt\_or2} (one signal per row).}
+\end{figure}
+
+\Needspace{5\baselineskip}
+\textbf{2. Delays}\par\smallskip
+
+Measured 50\%-crossing propagation delays: $t_{PLH,\max} = 0.466\text{ ns}$, $t_{PHL,\max} = 0.000\text{ ns}$, $t_{pd,\mathrm{avg}} = 0.466\text{ ns}$.
+
+\subsubsection{5.4.3 Negative Ternary OR2 (\texttt{nt\_or2})}\label{ch5-nt_or2}
+\Needspace{0.42\textheight}
+\textbf{1. Waveform}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.76}{wav}{nt_or2.png}
+\caption{9-state transient waveform of \texttt{nt\_or2} (one signal per row).}
+\end{figure}
+
+\Needspace{5\baselineskip}
+\textbf{2. Delays}\par\smallskip
+
+Measured 50\%-crossing propagation delays: $t_{PLH,\max} = 2.382\text{ ns}$, $t_{PHL,\max} = 0.419\text{ ns}$, $t_{pd,\mathrm{avg}} = 1.693\text{ ns}$.
+
+\subsection{5.5 Ternary AND2 Gates}\label{ch5-and2}
+
+\subsubsection{5.5.1 Standard Ternary AND2 (\texttt{st\_and2})}\label{ch5-st_and2}
+\Needspace{0.42\textheight}
+\textbf{1. Waveform}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.76}{wav}{st_and2.png}
+\caption{9-state transient waveform of \texttt{st\_and2} (one signal per row).}
+\end{figure}
+
+\Needspace{5\baselineskip}
+\textbf{2. Delays}\par\smallskip
+
+Measured 50\%-crossing propagation delays: $t_{PLH,\max} = 11.046\text{ ns}$, $t_{PHL,\max} = 14.109\text{ ns}$, $t_{pd,\mathrm{avg}} = 7.066\text{ ns}$.
+
+\subsubsection{5.5.2 Positive Ternary AND2 (\texttt{pt\_and2})}\label{ch5-pt_and2}
+\Needspace{0.42\textheight}
+\textbf{1. Waveform}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.76}{wav}{pt_and2.png}
+\caption{9-state transient waveform of \texttt{pt\_and2} (one signal per row).}
+\end{figure}
+
+\Needspace{5\baselineskip}
+\textbf{2. Delays}\par\smallskip
+
+Measured 50\%-crossing propagation delays: $t_{PLH,\max} = 0.499\text{ ns}$, $t_{PHL,\max} = 1.012\text{ ns}$, $t_{pd,\mathrm{avg}} = 0.664\text{ ns}$.
+
+\subsubsection{5.5.3 Negative Ternary AND2 (\texttt{nt\_and2})}\label{ch5-nt_and2}
+\Needspace{0.42\textheight}
+\textbf{1. Waveform}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.76}{wav}{nt_and2.png}
+\caption{9-state transient waveform of \texttt{nt\_and2} (one signal per row).}
+\end{figure}
+
+\Needspace{5\baselineskip}
+\textbf{2. Delays}\par\smallskip
+
+Measured 50\%-crossing propagation delays: $t_{PLH,\max} = 2.299\text{ ns}$, $t_{PHL,\max} = 0.000\text{ ns}$, $t_{pd,\mathrm{avg}} = 2.299\text{ ns}$.
+
+\subsection{5.6 Standard Ternary XOR2 (\texttt{st\_xor2})}\label{ch5-xor2}
+\Needspace{0.42\textheight}
+\textbf{1. Waveform}\par\smallskip
+\begin{figure}[H]
+\centering
+\figimg{0.76}{wav}{st_xor2.png}
+\caption{9-state transient waveform of \texttt{st\_xor2} (one signal per row).}
+\end{figure}
+
+\Needspace{5\baselineskip}
+\textbf{2. Delays}\par\smallskip
+
+Measured 50\%-crossing propagation delays: $t_{PLH,\max} = 17.976\text{ ns}$, $t_{PHL,\max} = 22.992\text{ ns}$, $t_{pd,\mathrm{avg}} = 11.046\text{ ns}$.
+
+\subsection{5.7 Summary of All Gate Propagation Delays}\label{ch5-summary}
+\begin{table}[H]
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccccccc}
+\toprule
+Gate & Type & $W_n$ & $W_p$ & Max $t_{PLH}$ (ns) & Max $t_{PHL}$ (ns) & Avg $t_{pd}$ (ns) \\
+\midrule
+\texttt{st\_inverter} & Inverter & 400n & 800n & 1.582 & 2.877 & 1.223 \\
+\texttt{pt\_inverter} & Inverter & --- & 800n & 0.320 & 0.425 & 0.372 \\
+\texttt{nt\_inverter} & Inverter & 400n & --- & 0.000 & 0.177 & 0.063 \\
+\texttt{st\_nand2} & NAND2 & 800n & 800n & 8.973 & 5.632 & 3.777 \\
+\texttt{pt\_nand2} & NAND2 & --- & 800n & 0.000 & 0.934 & 0.934 \\
+\texttt{nt\_nand2} & NAND2 & 800n & --- & 0.547 & 0.277 & 0.360 \\
+\texttt{st\_nor2} & NOR2 & 400n & 1.6u & 0.000 & 5.230 & 2.651 \\
+\texttt{pt\_nor2} & NOR2 & --- & 1.6u & 0.000 & 0.897 & 0.592 \\
+\texttt{nt\_nor2} & NOR2 & 400n & --- & 0.000 & 0.218 & 0.218 \\
+\texttt{st\_or2} & OR2 & 400n & 800n/1.6u & 10.434 & 0.941 & 5.819 \\
+\texttt{pt\_or2} & OR2 & 400n & 800n & 0.466 & 0.000 & 0.466 \\
+\texttt{nt\_or2} & OR2 & 400n & 800n/1.6u & 2.382 & 0.419 & 1.693 \\
+\texttt{st\_and2} & AND2 & 400n/800n & 800n & 11.046 & 14.109 & 7.066 \\
+\texttt{pt\_and2} & AND2 & 400n/800n & 800n & 0.499 & 1.012 & 0.664 \\
+\texttt{nt\_and2} & AND2 & 400n & 800n & 2.299 & 0.000 & 2.299 \\
+\texttt{st\_xor2} & XOR2 & 400n/800n & 800n & 17.976 & 22.992 & 11.046 \\
+\bottomrule
+\end{tabular}
+\caption{Measured 50\%-crossing propagation delays for all 16 ternary gates.}
+\label{tab-all-delays}
+\end{table}
+\clearpage
+\section{\texorpdfstring{Chapter 6\\
+Conclusion and Future Scope}{Chapter 6 Conclusion and Future Scope}}\label{chapter-6-conclusion-and-future-scope}
+
+\subsection{6.1 Conclusion}\label{ch6-conclusion}
+
+In Phase 1 of this project, the fundamentals of multiple-valued logic, unbalanced ternary representation, and SRAM-based Compute-in-Memory (CIM) architectures were studied, and a modular Level 1 peripheral-circuit-based ternary SRAM-CIM architecture was defined. Using the nominal unbalanced ternary voltage mapping of $0\text{ V}$, $V_{DD}/2$ ($0.9\text{ V}$), and $V_{DD}$ ($1.8\text{ V}$), a complete library of 16 resistor-CMOS ternary logic gates---comprising standard, positive, and negative ternary inverters, NAND2, NOR2, OR2, and AND2 gates, along with a standard ternary XOR2 gate---as well as a ternary full adder were designed and implemented at the transistor level in \texttt{gpdk180} ($L = 180\text{ nm}$).
+
+All 16 gates and the ternary full adder were verified through DC and transient simulations in Cadence Spectre. The measured output voltage levels closely match the intended unbalanced ternary states across all input combinations, with DC noise margins and 50\%-crossing propagation delays characterized for the gate library and functional correctness confirmed for ternary addition. This verified resistor-CMOS ternary gate library and full adder implementation establish the foundational circuit-level building blocks required for developing higher-level ternary arithmetic and memory-integrated computing systems in the next phase of the project.
+
+\subsection{6.2 Future Scope}\label{ch6-future-scope}
+
+Building upon the verified ternary gate library, the implemented ternary full adder, and the architectural framework established in Phase 1, the following two major milestones are planned for the next phase of the project:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Design and Implementation of a Fully Working Ternary Logic-Based Computational Unit (Ternary ALU):}
+  Extending the verified resistor-CMOS ternary gate library and ternary full adder, a complete ternary computational unit---such as a ternary Arithmetic Logic Unit (ALU) capable of performing core ternary arithmetic and logic operations---will be designed, simulated, and verified. This unit will be integrated with shared binary-to-ternary encoder and ternary-to-binary decoder circuits to complete the Level 1 peripheral-circuit-based SRAM-CIM datapath, enabling end-to-end functional verification and circuit-level evaluation of delay, power, and area.
+\item
+  \textbf{Transition to Level 2 Bit-Line-Based Computation:}
+  Following the completion and evaluation of the Level 1 peripheral-circuit-based ternary ALU, the architecture will be extended to a Level 2 bit-line-based computation scheme. In this stage, SRAM bit-lines will directly participate in ternary computation alongside dedicated sensing and local peripheral circuits. This deeper level of memory integration aims to further reduce data movement between the SRAM array and the computational blocks while enabling a direct comparison of complexity, sensing margins, and circuit-level trade-offs against the Level 1 implementation.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1.1cm,
+    phase/.style={rectangle, draw=black, thick, rounded corners=3pt, align=center, text width=3.6cm, minimum height=1.8cm, font=\footnotesize},
+    arrow/.style={-{Stealth[length=3mm]}, very thick}
+]
+
+\node[phase, fill=blue!10] (p1) {\textbf{Phase 1 (Completed)}\\[4pt]16 Resistor-CMOS\\Ternary Gates +\\Ternary Full Adder};
+\node[phase, fill=orange!12, right=of p1] (p2) {\textbf{Phase 2 (Next)}\\[4pt]Full Ternary ALU\\in Level 1 Peripheral\\SRAM-CIM Datapath};
+\node[phase, fill=green!12, right=of p2] (p3) {\textbf{Phase 3 (Target)}\\[4pt]Level 2 Bit-Line-Based\\Computation \&\\Sensing Integration};
+
+\draw[arrow] (p1.east) -- (p2.west);
+\draw[arrow] (p2.east) -- (p3.west);
+
+\end{tikzpicture}
+\caption{Planned development roadmap from Phase 1 gate-level implementation to Phase 3 Level 2 bit-line computation.}
+\label{fig:roadmap}
+\end{figure}
+
+\clearpage
+\section{References}\label{references}
+
+{[}1{]} A. P. Dhande, V. T. Ingole, and V. R. Ghiye, Ternary Digital
+System: Concepts and Applications. SM Online Publishers LLC, 2014. ISBN:
+978-0-9962745-0-0.
+
+{[}2{]} D. M. Miller and M. A. Thornton, Multiple-Valued Logic: Concepts
+and Representations, Synthesis Lectures on Digital Circuits and Systems,
+vol. 12. Morgan \& Claypool, 2008. doi:
+10.2200/S00065ED1V01Y200709DCS012.
+
+{[}3{]} W. Xunwei and F. Prosser, ``CMOS Design of Ternary Arithmetic
+Devices,'' Journal of Computer Science and Technology, vol. 6, no. 4,
+pp. 376--382, 1991.
+
+{[}4{]} G. Zhao, Z. Zeng, X. Wang, A. G. Qoutb, P. Coquet, E. G. Friedman,
+B. K. Tay, and M. Huang, ``Efficient Ternary Logic Circuits Optimized by Ternary
+Arithmetic Algorithms,'' IEEE Transactions on Emerging Topics in
+Computing, vol. 12, no. 3, pp. 826--839, 2024, doi:
+10.1109/TETC.2023.3321050.
+
+{[}5{]} F. Dong, X. Si, and M.-F. Chang, ``Design Methodology and Trends
+of SRAM-Based Compute-in-Memory Circuits,'' in 2022 IEEE 16th
+International Conference on Solid-State \& Integrated Circuit Technology
+(ICSICT), 2022, doi: 10.1109/ICSICT55466.2022.9963239.
+
+{[}6{]} S. Lee and Y. Kim, ``Low Power Ternary XNOR Using 10T SRAM for
+In-Memory Computing,'' in 2022 19th International SoC Design Conference
+(ISOCC), 2022, doi: 10.1109/ISOCC56007.2022.10031490.
+
+
+
+[7] A. K. Jain, R. J. Bolton, and M. H. Abd-El-Barr, "CMOS multiple-valued logic design. I. Circuit implementation," \textit{IEEE Transactions on Circuits and Systems I: Fundamental Theory and Applications}, vol. 40, no. 8, pp. 503--514, Aug. 1993, doi: 10.1109/81.242320.
+
+[8] X.-Y. Wang, C.-T. Dong, Z.-R. Wu, and Z.-Q. Cheng, "A review on the design of ternary logic circuits," \textit{Chinese Physics B}, vol. 30, no. 12, Art. no. 128402, 2021, doi: 10.1088/1674-1056/ac248b.
+
+[9] S. Mittal, G. Verma, B. Kaushik, and F. A. Khanday, "A survey of SRAM-based in-memory computing techniques and applications," \textit{Journal of Systems Architecture}, vol. 119, Art. no. 102276, Oct. 2021, doi: 10.1016/j.sysarc.2021.102276.
+
+[10] Z. Lin, Z. Tong, J. Zhang, F. Wang, T. Xu, Y. Zhao, X. Wu, C. Peng, W. Lu, Q. Zhao, and J. Chen, "A review on SRAM-based computing in-memory: Circuits, functions, and applications," \textit{Journal of Semiconductors}, vol. 43, no. 3, Art. no. 031401, Mar. 2022, doi: 10.1088/1674-4926/43/3/031401.
+
+[11] A. Agrawal, A. Jaiswal, C. Lee, and K. Roy, "X-SRAM: Enabling in-memory Boolean computations in CMOS static random access memories," \textit{IEEE Transactions on Circuits and Systems I: Regular Papers}, vol. 65, no. 12, pp. 4219--4232, Dec. 2018, doi: 10.1109/TCSI.2018.2848999.
+
+[12] C. Yu, T. Yoo, K. T. C. Chai, T. T.-H. Kim, and B. Kim, "A 65-nm 8T SRAM compute-in-memory macro with column ADCs for processing neural networks," \textit{IEEE Journal of Solid-State Circuits}, vol. 57, no. 11, pp. 3466--3476, Nov. 2022, doi: 10.1109/JSSC.2022.3162602.
+
+[13] J. Chen, W. Zhao, Y. Wang, and Y. Ha, "Analysis and optimization strategies toward reliable and high-speed 6T compute SRAM," \textit{IEEE Transactions on Circuits and Systems I: Regular Papers}, vol. 68, no. 4, pp. 1520--1531, Apr. 2021, doi: 10.1109/TCSI.2021.3054972.
+
+[14] K. Lee, J. Jeong, S. Cheon, W. Choi, and J. Park, "Bit parallel 6T SRAM in-memory computing with reconfigurable bit-precision," in \textit{Proc. 57th ACM/IEEE Design Automation Conference (DAC)}, 2020, pp. 1--6, doi: 10.1109/DAC18072.2020.9218567.
+
+[15] F. Zahoor, R. A. Jaber, U. B. Isyaku, T. Sharma, F. Bashir, H. Abbas, A. S. Alzahrani, S. Gupta, and M. Hanif, "Design implementations of ternary logic systems: A critical review," \textit{Results in Engineering}, vol. 23, Art. no. 102761, Sep. 2024, doi: 10.1016/j.rineng.2024.102761.
+
+\end{document}
