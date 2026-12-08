@@ -1,0 +1,4 @@
+// Ternary HDL (.thdl) Example
+gate demo_thdl_gate(in a, in b -> out y) {
+    y = sti a ptnand b;
+}

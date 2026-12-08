@@ -1,0 +1,7 @@
+module decoder_t2t_1x3 (in a  -> out a0 , a1 , a2 ){
+    wire mid;
+    mid = pti a;
+    a0 = nti a;
+    a2 = sti mid;
+    a1 = a0 ntnor a2;
+  }

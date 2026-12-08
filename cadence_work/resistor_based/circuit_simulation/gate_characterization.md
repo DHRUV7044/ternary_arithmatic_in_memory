@@ -17,6 +17,14 @@
 | `pt_nor2` | NOR2 | `—` / `1.6u` | `383K` | -0.015 | 0.897 | 0.592 | [schematics/pt_nor2.png](schematics/pt_nor2.png) | [waveforms/pt_nor2.png](waveforms/pt_nor2.png) |
 | `nt_nor2` | NOR2 | `400n` / `—` | `89.46K` | 0.000 | 0.218 | 0.218 | [schematics/nt_nor2.png](schematics/nt_nor2.png) | [waveforms/nt_nor2.png](waveforms/nt_nor2.png) |
 | `st_xor2` | XOR2 | `400n/800n` / `800n` | `1M / 1M` | 17.976 | 22.992 | 11.046 | [schematics/st_xor2.png](schematics/st_xor2.png) | [waveforms/st_xor2.png](waveforms/st_xor2.png) |
+| `split_inv` | Split-Inv | `400n` / `800n` | `1M / 1M` | 1.807 | 0.189 | 0.559 | [schematics/split_inv.png](schematics/split_inv.png) | [waveforms/split_inv.png](waveforms/split_inv.png) |
+| `add_div2` | Add/2 | `400n/800n` / `800n/1.6u` | `89.46K/383K/1M` | 3.984 | 16.706 | 6.529 | [schematics/add_div2.png](schematics/add_div2.png) | [waveforms/add_div2.png](waveforms/add_div2.png) |
+| `st_or2` | OR2 | `400n` / `800n/1.6u` | `1M / 1M` | 10.434 | 0.941 | 5.819 | [schematics/st_or2.png](schematics/st_or2.png) | [waveforms/st_or2.png](waveforms/st_or2.png) |
+| `pt_or2` | OR2 | `400n` / `800n` | `89.46K / 1M` | 0.466 | 0.000 | 0.466 | [schematics/pt_or2.png](schematics/pt_or2.png) | [waveforms/pt_or2.png](waveforms/pt_or2.png) |
+| `nt_or2` | OR2 | `400n` / `800n/1.6u` | `383K / 1M` | 2.382 | 0.419 | 1.693 | [schematics/nt_or2.png](schematics/nt_or2.png) | [waveforms/nt_or2.png](waveforms/nt_or2.png) |
+| `st_and2` | AND2 | `400n/800n` / `800n` | `1M / 1M` | 11.046 | 14.109 | 7.066 | [schematics/st_and2.png](schematics/st_and2.png) | [waveforms/st_and2.png](waveforms/st_and2.png) |
+| `pt_and2` | AND2 | `400n/800n` / `800n` | `89.46K / 1M` | 0.499 | 1.012 | 0.664 | [schematics/pt_and2.png](schematics/pt_and2.png) | [waveforms/pt_and2.png](waveforms/pt_and2.png) |
+| `nt_and2` | AND2 | `400n` / `800n` | `383K / 1M` | 2.299 | 0.000 | 2.299 | [schematics/nt_and2.png](schematics/nt_and2.png) | [waveforms/nt_and2.png](waveforms/nt_and2.png) |
 
 ## 2. Noise Margins (from DC VTC Unity-Gain Points `|dVout/dVin| = 1`)
 

@@ -1,0 +1,32 @@
+import "../decoder_t2t/decoder_t2t_1x3.thdl"
+module faddr_1bit(in a,b,c -> out sum , cout){
+
+    decoder_t2t_1x3 DA(.a(a), .a0(a0), .a1(a1), .a2(a2));
+    decoder_t2t_1x3 DB(.a(b), .a0(b0), .a1(b1), .a2(b2));
+    decoder_t2t_1x3 DC(.a(c), .a0(c0), .a1(c1), .a2(c2));
+
+    wire s2a2 , s2a1 , s2a0;
+    wire s1a2 , s1a1 , s1a0;
+
+    wire c2a;
+    wire c1a2 , c1a1 , c1a0;
+
+    s2a2 = (b0 stand c0)stor(b1 stand c2)stor(b2 stand c1);
+    s2a1 = (b2 stand c2)stor(b1 stand c0)stor(b0 stand c1);
+    s2a0 = (b0 stand c2)stor(b1 stand c1)stor(b2 stand c0);
+
+    s1a2 = (b0 stand c2)stor(b1 stand c1)stor(b2 stand c0);
+    s1a1 = (b2 stand c1)stor(b1 stand c2)stor(b0 stand c0);
+    s1a0 = (b0 stand c1)stor(b1 stand c0)stor(b2 stand c2);
+
+    c2a = a2 stand b2 stand c2;
+
+    c1a2 = b0 stnand c0;
+    c1a1 = c2 stor b2 stor (b1 stand c1);
+    c1a0 = (b2 stand (sti c0)) stor (b1 stand c2);
+
+    sum = (a2 stand s2a2) stor (a1 stand s2a1) stor (a0 stand s2a0) stor (1 stand ( (a2 stand s1a2) stor (a1 stand s1a1) stor (a0 stand s1a0) ));
+
+    cout = c2a stor (1 stand ( (a2 stand c1a2) stor (a1 stand c1a1) stor (a0 stand c1a0) ));
+  
+  }
